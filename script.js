@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Smooth scrolling for navigation links
+    // --- Smooth Scrolling for navigation links ---
     const navLinks = document.querySelectorAll('nav ul li a');
 
     for (const link of navLinks) {
@@ -17,47 +17,74 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Smooth scrolling for the "View My Work" button
-    const viewWorkBtn = document.querySelector('.btn');
-    if (viewWorkBtn) {
-        viewWorkBtn.addEventListener('click', function(e) {
-            e.preventDefault();
+    // Smooth scrolling for the Hero CTA button
+    const ctaButtons = document.querySelectorAll('.hero-cta .btn, .intro-text .btn');
+    ctaButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
             const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-
-            if (targetElement) {
-                window.scrollTo({
-                    top: targetElement.offsetTop - 70, // Adjust for fixed nav height
-                    behavior: 'smooth'
-                });
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
             }
         });
-    }
+    });
+
+    // --- High-Performance Scroll Reveal (Intersection Observer) ---
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Unobserve after showing to prevent layout thrashing on fast scrolls
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        root: null, // viewport
+        threshold: 0.1, // trigger when 10% visible
+        rootMargin: '0px 0px -50px 0px' // offset triggers slightly before entering
+    });
+
+    revealElements.forEach(el => {
+        revealObserver.observe(el);
+    });
 
     // --- Video Card Hover Preview & Cinematic Lightbox ---
-    const workCards = document.querySelectorAll('.work-card');
+    const cards = document.querySelectorAll('.work-card');
     const lightbox = document.getElementById('video-lightbox');
     const lightboxVideo = document.getElementById('lightbox-video');
     const lightboxTitle = document.getElementById('lightbox-title');
     const lightboxDescription = document.getElementById('lightbox-description');
+    
+    // Lightbox Spec Table Elements
+    const lightboxRole = document.getElementById('lightbox-role');
+    const lightboxDuration = document.getElementById('lightbox-duration');
+    const lightboxTools = document.getElementById('lightbox-tools');
+    const lightboxSpec = document.getElementById('lightbox-spec');
+    
     const lightboxClose = document.querySelector('.lightbox-close');
     const lightboxOverlay = document.querySelector('.lightbox-overlay');
 
-    workCards.forEach(card => {
+    cards.forEach(card => {
         const video = card.querySelector('video');
 
-        // Hover to play preview (muted, starts from beginning)
+        // Hover to play preview (muted, starting from 0)
         card.addEventListener('mouseenter', function() {
             if (video) {
                 video.currentTime = 0;
                 video.play().catch(error => {
-                    // Autoplay restrictions might log here, safe to ignore for muted video
                     console.log("Preview autoplay blocked or interrupted:", error);
                 });
             }
         });
 
-        // Mouse leave to pause and reset preview to cover frame
+        // Mouse leave to pause and reset preview to cover frame (0.1s)
         card.addEventListener('mouseleave', function() {
             if (video) {
                 video.pause();
@@ -65,30 +92,39 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Click to open Cinematic Lightbox Modal
+        // Click to open Cinematic Lightbox Modal with Full Specs
         card.addEventListener('click', function() {
             const videoSrc = card.getAttribute('data-video');
             const title = card.getAttribute('data-title');
             const desc = card.getAttribute('data-desc');
+            const role = card.getAttribute('data-role') || 'Lead Editor';
+            const duration = card.getAttribute('data-duration') || '1:00';
+            const tools = card.getAttribute('data-tools') || 'Adobe Premiere Pro';
+            const spec = card.getAttribute('data-spec') || '1080p | 16:9';
 
-            // Pause hover preview if playing
+            // Pause hover preview on click
             if (video) {
                 video.pause();
             }
 
-            // Setup Lightbox content
-            lightboxVideo.src = videoSrc;
-            lightboxVideo.muted = false; // Enable audio for active viewing
+            // Populate text content & specs
             lightboxTitle.textContent = title;
             lightboxDescription.textContent = desc;
+            lightboxRole.textContent = role;
+            lightboxDuration.textContent = duration;
+            lightboxTools.textContent = tools;
+            lightboxSpec.textContent = spec;
 
-            // Smoothly display the lightbox using animation classes
+            // Load new video URL cleanly & unmute
+            lightboxVideo.src = videoSrc;
+            lightboxVideo.muted = false;
+
+            // Display Lightbox and apply active class for transitions
             lightbox.style.display = 'flex';
-            // Trigger reflow to ensure the transition runs
-            lightbox.offsetHeight; 
+            lightbox.offsetHeight; // force reflow
             lightbox.classList.add('active');
 
-            // Play the main video
+            // Play the active showcase video
             lightboxVideo.play().catch(error => {
                 console.log("Lightbox autoplay failed:", error);
             });
@@ -100,14 +136,13 @@ document.addEventListener('DOMContentLoaded', function() {
         lightbox.classList.remove('active');
         lightboxVideo.pause();
         
-        // Remove src to stop video download/stream in background
+        // Wait for CSS fade out animation, then clear src and hide
         setTimeout(() => {
             lightboxVideo.src = '';
             lightbox.style.display = 'none';
-        }, 400); // Match CSS transition duration
+        }, 400); // matches CSS animation duration
     }
 
-    // Event listeners to close the lightbox
     if (lightboxClose) {
         lightboxClose.addEventListener('click', closeLightbox);
     }
@@ -122,4 +157,5 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
 
