@@ -1,4 +1,32 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // --- Mobile Menu Toggle ---
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.editorial-nav');
+
+    if (menuToggle && nav) {
+        menuToggle.addEventListener('click', function() {
+            nav.classList.toggle('nav-open');
+            menuToggle.textContent = nav.classList.contains('nav-open') ? 'Close' : 'Menu';
+            
+            // Toggle body scrolling when menu is open
+            if (nav.classList.contains('nav-open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close menu when clicking navigation links
+        const navUlLinks = nav.querySelectorAll('ul li a');
+        navUlLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                nav.classList.remove('nav-open');
+                menuToggle.textContent = 'Menu';
+                document.body.style.overflow = '';
+            });
+        });
+    }
+
     // --- Smooth Scrolling for navigation links ---
     const navLinks = document.querySelectorAll('nav ul li a');
 
