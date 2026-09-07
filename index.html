@@ -4,406 +4,414 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ishrat Fatima</title>
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <title>Ishrat Fatima — Video Editor & Motion Designer</title>
+    <meta name="description" content="Portfolio of Ishrat Fatima, Video Editor & Motion Designer specializing in commercial editing, motion graphics, color grading, and sound design.">
+    <link rel="stylesheet" href="style.css?v=4.1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <!-- Header & Introduction Section -->
-    <header id="home" class="reveal">
-        <nav class="editorial-nav">
-            <div class="logo">Ishrat Fatima</div>
-            <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li class="nav-sep">/</li>
+    <!-- Minimalist Navigation -->
+    <header class="site-header">
+        <nav class="nav-container">
+            <a href="#home" class="nav-logo">Ishrat Fatima</a>
+            
+            <button class="nav-toggle" id="menuToggle" aria-label="Toggle Navigation">
+                <span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="navLinks">
                 <li><a href="#work">Work</a></li>
-                <li class="nav-sep">/</li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
-                <li class="nav-sep">/</li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-contact-link">Contact</a></li>
             </ul>
         </nav>
-        <div class="intro-section container">
-            <div class="intro-text">
-                <div class="tagline">Post-Production Specialist</div>
-                <h1>Ishrat Fatima</h1>
-                <p class="subtitle">Video Editor & Motion Designer</p>
-                <p class="description">
-                    I translate raw footage into high-impact visual stories. Specializing in high-retention commercial editing, precise color grading, sound design, and custom motion graphics.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">500K+</span>
-                        <span class="stat-label">Views Generated</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Active Channels</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Viewer Impact</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="#work" class="btn btn-solid">View Work</a>
-                    <a href="#contact" class="btn btn-outline">Contact Me</a>
-                </div>
-            </div>
-            <div class="intro-image-wrapper">
-                <div class="intro-image">
-                    <img src="me2.jpeg" alt="Ishrat Fatima"
-                        onerror="this.onerror=null;this.src='https://placehold.co/400x400/181817/FFF?text=Ishrat+Fatima';">
-                </div>
-            </div>
-        </div>
     </header>
 
-    <!-- Skills Section -->
-    <section id="skills" class="reveal">
-        <div class="container">
-            <h2 class="section-title">Expertise</h2>
-            <div class="skills-grid">
-                <div class="skill-category editorial-card">
-                    <div class="category-header">
-                        <span class="category-icon">🎬</span>
-                        <h3>Creative Skills</h3>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-layout">
+                <div class="hero-text">
+                    <div class="availability-badge">
+                        <span class="status-dot"></span>
+                        <span>Available for projects</span>
                     </div>
-                    <div class="skills-list">
-                        <span class="skill-tag">Video Editing</span>
-                        <span class="skill-tag">Videography</span>
-                        <span class="skill-tag">Photography</span>
-                        <span class="skill-tag">Content Creation</span>
-                        <span class="skill-tag">Color Grading</span>
-                        <span class="skill-tag">Motion Graphics</span>
-                        <span class="skill-tag">Audio Mixing</span>
-                        <span class="skill-tag">Cinematography</span>
-                        <span class="skill-tag">Scriptwriting</span>
-                        <span class="skill-tag">3D Animation</span>
-                        <span class="skill-tag">2D Animation</span>
-                        <span class="skill-tag">Text Animation</span>
-                        <span class="skill-tag">Sound Design</span>
-                        <span class="skill-tag">Thumbnail Design</span>
+                    <h1 class="hero-headline">
+                        Video Editor &<br>Motion Designer
+                    </h1>
+                    <p class="hero-bio">
+                        Crafting high-retention visual stories through commercial cuts, kinetic motion graphics, and precision color grading.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#work" class="btn btn-primary">Selected Work ↓</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
                     </div>
                 </div>
-                <div class="skill-category editorial-card">
-                    <div class="category-header">
-                        <span class="category-icon">💻</span>
-                        <h3>Software Arsenal</h3>
-                    </div>
-                    <div class="skills-list">
-                        <span class="skill-tag">DaVinci Resolve</span>
-                        <span class="skill-tag">Adobe Premiere Pro</span>
-                        <span class="skill-tag">Adobe After Effects</span>
-                        <span class="skill-tag">Final Cut Pro</span>
-                        <span class="skill-tag">Adobe Audition</span>
-                        <span class="skill-tag">Adobe Photoshop</span>
-                        <span class="skill-tag">Adobe Illustrator</span>
-                        <span class="skill-tag">Blender</span>
-                    </div>
-                </div>
-                <div class="skill-category editorial-card">
-                    <div class="category-header">
-                        <span class="category-icon">📐</span>
-                        <h3>Technical & Other</h3>
-                    </div>
-                    <div class="skills-list">
-                        <span class="skill-tag">AutoCAD</span>
-                        <span class="skill-tag">Civil 3D</span>
-                        <span class="skill-tag">Terrain Modeling</span>
-                        <span class="skill-tag">Visual Drafting</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Work Section -->
-    <section id="work" class="reveal">
-        <div class="container">
-            <h2 class="section-title">Some of my work</h2>
-            <div class="work-grid">
-                <!-- Video Item 1 -->
-                <div class="work-card editorial-card" data-video="1.mp4" 
-                    data-title="Nayaab Product Intro" 
-                    data-desc="The official product introduction video for Nayaab. Highlighting the team and product vision with polished corporate cuts, animations, and high-quality voiceover syncing."
-                    data-tools="Premiere Pro, After Effects, Photoshop, Audition"
-                    data-duration="2:15"
-                    data-role="Lead Video Editor & Graphics Designer"
-                    data-spec="1920x1080 | 30fps | 16:9 Aspect Ratio">
-                    <div class="video-container">
-                        <video src="1.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                        <div class="play-overlay">
-                            <span class="play-icon">Play</span>
-                        </div>
-                        <span class="duration-badge">2:15</span>
-                    </div>
-                    <div class="work-info">
-                        <p class="category">Product Presentation</p>
-                        <h3>Nayaab Product Intro</h3>
-                        <p class="card-brief">High-impact corporate launch syncing and dynamic title designs.</p>
-                    </div>
-                </div>
-                <!-- Video Item 2 -->
-                <div class="work-card editorial-card" data-video="0.mp4" 
-                    data-title="Nayaab Motion Graphics" 
-                    data-desc="Custom motion graphics and brand animation assets created for Nayaab. Seamlessly integrating animated UI mockups, text transitions, and kinetic graphics to enhance promotional content."
-                    data-tools="After Effects, Illustrator, Premiere Pro"
-                    data-duration="0:23"
-                    data-role="Motion Designer & Video Editor"
-                    data-spec="1920x1080 | 30fps | 16:9 Aspect Ratio">
-                    <div class="video-container">
-                        <video src="0.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                        <div class="play-overlay">
-                            <span class="play-icon">Play</span>
-                        </div>
-                        <span class="duration-badge">0:23</span>
-                    </div>
-                    <div class="work-info">
-                        <p class="category">Motion Design</p>
-                        <h3>Nayaab Motion Graphics</h3>
-                        <p class="card-brief">Sleek kinetic typography, visual effects, and customized UI animations.</p>
-                    </div>
-                </div>
-                <!-- Video Item 3 -->
-                <div class="work-card editorial-card" data-video="2.mp4" 
-                    data-title="Nayaab Goa Outing" 
-                    data-desc="A playful, fast-paced travel edit capturing the Nayaab team's trip to Goa. Seamlessly blending energetic photo transitions and lighthearted video highlights."
-                    data-tools="DaVinci Resolve (Color Grading), Premiere Pro, Lightroom"
-                    data-duration="0:45"
-                    data-role="Colorist & Travel Montage Director"
-                    data-spec="1920x1080 | 30fps | 16:9 Aspect Ratio">
-                    <div class="video-container">
-                        <video src="2.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                        <div class="play-overlay">
-                            <span class="play-icon">Play</span>
-                        </div>
-                        <span class="duration-badge">0:45</span>
-                    </div>
-                    <div class="work-info">
-                        <p class="category">Playful & Travel Edit</p>
-                        <h3>Nayaab Goa Outing</h3>
-                        <p class="card-brief">Aesthetic photo overlays, fast pacing, and customized color grades.</p>
-                    </div>
-                </div>
-                <!-- Video Item 4 -->
-                <div class="work-card editorial-card" data-video="3.mp4" 
-                    data-title="SB Queens Dental Checkup" 
-                    data-desc="Highlights of the dental hygiene checkup campaign at SB Queens International School. Focusing on creating a reassuring, clean, and happy atmosphere for students."
-                    data-tools="Premiere Pro, After Effects, Adobe Photoshop"
-                    data-duration="3:10"
-                    data-role="Documentary Editor & Post Producer"
-                    data-spec="1920x1080 | 24fps | 16:9 Aspect Ratio">
-                    <div class="video-container">
-                        <video src="3.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                        <div class="play-overlay">
-                            <span class="play-icon">Play</span>
-                        </div>
-                        <span class="duration-badge">3:10</span>
-                    </div>
-                    <div class="work-info">
-                        <p class="category">School Event Coverage</p>
-                        <h3>SB Queens Dental Checkup</h3>
-                        <p class="card-brief">Documentary style storytelling capturing real-time student events.</p>
-                    </div>
-                </div>
-                <!-- Video Item 5 -->
-                <div class="work-card editorial-card" data-video="4.mp4" 
-                    data-title="SB Queens School Highlights" 
-                    data-desc="A high-energy aesthetic compilation of school events, learning activities, and student achievements at SB Queens International School."
-                    data-tools="Premiere Pro, After Effects, Audition"
-                    data-duration="1:30"
-                    data-role="Promo Highlight Specialist"
-                    data-spec="1920x1080 | 30fps | 16:9 Aspect Ratio">
-                    <div class="video-container">
-                        <video src="4.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                        <div class="play-overlay">
-                            <span class="play-icon">Play</span>
-                        </div>
-                        <span class="duration-badge">1:30</span>
-                    </div>
-                    <div class="work-info">
-                        <p class="category">School Activities Promo</p>
-                        <h3>SB Queens School Highlights</h3>
-                        <p class="card-brief">Kinetic transitions, visual text highlights, and school promo pacing.</p>
-                    </div>
-                </div>
-                <!-- Video Item 6 -->
-                <div class="work-card editorial-card" data-video="5.mp4" 
-                    data-title="SB Queens Classroom Promo" 
-                    data-desc="A similar warm and engaging promo clip capturing interactive educational activities, student smiles, and early childhood learning at SB Queens."
-                    data-tools="Premiere Pro, Illustrator, Photoshop"
-                    data-duration="1:00"
-                    data-role="Classroom Showcase Producer"
-                    data-spec="1920x1080 | 30fps | 16:9 Aspect Ratio">
-                    <div class="video-container">
-                        <video src="5.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                        <div class="play-overlay">
-                            <span class="play-icon">Play</span>
-                        </div>
-                        <span class="duration-badge">1:00</span>
-                    </div>
-                    <div class="work-info">
-                        <p class="category">Educational Highlight</p>
-                        <h3>SB Queens Classroom Promo</h3>
-                        <p class="card-brief">Close-up camera dynamics, visual overlays, and bright grading.</p>
+                <div class="hero-media">
+                    <div class="portrait-frame">
+                        <img src="me2.jpeg" alt="Ishrat Fatima" class="portrait-img" onerror="this.onerror=null;this.src='https://placehold.co/400x500/141518/FFF?text=Ishrat+Fatima';">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Work Experience Section -->
-    <section id="experience" class="reveal">
-        <div class="container">
-            <h2 class="section-title">Work History</h2>
-            <div class="timeline">
-                <!-- Experience 6 (Latest) -->
-                <div class="timeline-item">
-                    <div class="timeline-content editorial-card">
-                        <div class="timeline-header">
-                            <h3>Video Editor</h3>
-                            <span class="company-badge">Zarvonis Ventures</span>
-                        </div>
-                        <p class="company-date">08/2026 – 09/2026 | Bangalore Urban, Karnataka (On-site)</p>
-                        <ul class="exp-details">
-                            <li>Produce high-impact, fast-paced video content primarily using Adobe Premiere Pro for diverse brand campaigns and digital channels.</li>
-                            <li>Leverage latest cutting-edge generative AI models and creative tools to accelerate content ideation, asset synthesis, and visual storytelling.</li>
-                            <li>Oversee end-to-end post-production workflows encompassing precision sound design, color grading, and dynamic motion graphics.</li>
-                        </ul>
-                    </div>
+        <!-- Selected Work Section -->
+        <section id="work" class="section work-section">
+            <div class="container">
+                <div class="section-intro">
+                    <h2 class="section-title">Selected Work</h2>
+                    <p class="section-desc">Commercials, brand showcases, kinetic animations, and documentary projects.</p>
                 </div>
-                <!-- Experience 5 -->
-                <div class="timeline-item">
-                    <div class="timeline-content editorial-card">
-                        <div class="timeline-header">
-                            <h3>Editor</h3>
-                            <span class="company-badge">Nayaab</span>
-                        </div>
-                        <p class="company-date">04/2026 – Present | Bangalore (Remote)</p>
-                        <ul class="exp-details">
-                            <li>Direct end-to-end video post-production for creative branding and advertising campaigns.</li>
-                            <li>Elevate startup narratives through custom motion graphics, sound mixing, and cohesive color palettes.</li>
-                            <li>Establish modern editing pipelines utilizing DaVinci Resolve and Premiere Pro for accelerated feedback loops.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Experience 4 -->
-                <div class="timeline-item">
-                    <div class="timeline-content editorial-card">
-                        <div class="timeline-header">
-                            <h3>Content Creator and Editor</h3>
-                            <span class="company-badge">SB Queens Int School</span>
-                        </div>
-                        <p class="company-date">07/2025 – 08/2026 | Srinagar</p>
-                        <ul class="exp-details">
-                            <li>Produce engaging social media reels, classroom event promotions, and healthcare checkup campaigns.</li>
-                            <li>Coordinate pre-production script drafts, audio recording setups, and thumbnail assets.</li>
-                            <li>Enhanced the school's digital engagement metrics by introducing high-pacing storytelling frameworks.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Experience 3 -->
-                <div class="timeline-item">
-                    <div class="timeline-content editorial-card">
-                        <div class="timeline-header">
-                            <h3>Content Creator & Editor</h3>
-                            <span class="company-badge">RP School Srinagar</span>
-                        </div>
-                        <p class="company-date">03/2025 – 06/2025 | Srinagar</p>
-                        <ul class="exp-details">
-                            <li>Crafted customized informational videos showcasing school announcements, sports meets, and curriculum milestones.</li>
-                            <li>Managed visual assets and graphics overlays in line with school-branding parameters.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Experience 2 -->
-                <div class="timeline-item">
-                    <div class="timeline-content editorial-card">
-                        <div class="timeline-header">
-                            <h3>Content Creator</h3>
-                            <span class="company-badge">YouTube Channels</span>
-                        </div>
-                        <p class="company-date">2024 – Present | Srinagar</p>
-                        <ul class="exp-details">
-                            <li>Produced specialized 3D and 2D children's educational content yielding over 500,000 organic views within six months.</li>
-                            <li>Integrated custom character animations, rhymes, and text captions optimized for audience retention.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Experience 1 -->
-                <div class="timeline-item">
-                    <div class="timeline-content editorial-card">
-                        <div class="timeline-header">
-                            <h3>Summer Internship</h3>
-                            <span class="company-badge">LALA Construction</span>
-                        </div>
-                        <p class="company-date">08/2022 – 11/2022 | Kashmir</p>
-                        <ul class="exp-details">
-                            <li>Prepared civil alignment plans, road maps, and terrain drafting layouts utilizing AutoCAD and Civil 3D.</li>
-                            <li>Supported structural engineering teams in surveying and documentation of road developments in remote Kashmir terrains.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Contact Footer -->
-    <footer id="contact" class="reveal">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <p>Let's collaborate. Whether you need a corporate video, cinematic promo, or a YouTube post-production partner, I'm here to bring your vision to life.</p>
-            <div class="contact-info">
-                <a href="mailto:fatimaishrat39@gmail.com" class="contact-link">fatimaishrat39@gmail.com</a>
+                <!-- Minimal Category Filter -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="commercial">Commercial</button>
+                    <button class="filter-btn" data-filter="motion">Motion</button>
+                    <button class="filter-btn" data-filter="travel">Color & Travel</button>
+                    <button class="filter-btn" data-filter="doc">Documentary</button>
+                </div>
+
+                <!-- Work Grid -->
+                <div class="work-grid" id="workGrid">
+                    
+                    <!-- Project 1 -->
+                    <article class="work-item" 
+                        data-category="commercial"
+                        data-video="1.mp4"
+                        data-title="Nayaab Product Intro"
+                        data-desc="The official commercial launch showcase for Nayaab. Highlighting the team and product vision with polished corporate pacing, kinetic typography, and surgical voiceover mixing."
+                        data-role="Lead Video Editor & Graphics Designer"
+                        data-duration="2:15"
+                        data-tools="Premiere Pro, After Effects, Photoshop, Audition"
+                        data-spec="1080p | 30fps | 16:9">
+                        <div class="video-preview-box">
+                            <video src="1.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
+                            <span class="duration-tag">2:15</span>
+                            <div class="play-indicator">▶ Play</div>
+                        </div>
+                        <div class="work-caption">
+                            <div class="caption-header">
+                                <h3 class="project-title">Nayaab Product Intro</h3>
+                                <span class="project-category">Commercial</span>
+                            </div>
+                            <p class="project-brief">Corporate launch cut, dynamic title designs, and audio sync.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="work-item" 
+                        data-category="motion"
+                        data-video="0.mp4"
+                        data-title="Nayaab Motion Graphics"
+                        data-desc="Custom kinetic motion graphics and brand animation assets created for Nayaab. Seamlessly integrating animated UI mockups, text transitions, and kinetic graphics to enhance promotional content."
+                        data-role="Motion Designer & Video Editor"
+                        data-duration="0:23"
+                        data-tools="After Effects, Illustrator, Premiere Pro"
+                        data-spec="1080p | 30fps | 16:9">
+                        <div class="video-preview-box">
+                            <video src="0.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
+                            <span class="duration-tag">0:23</span>
+                            <div class="play-indicator">▶ Play</div>
+                        </div>
+                        <div class="work-caption">
+                            <div class="caption-header">
+                                <h3 class="project-title">Nayaab Motion Graphics</h3>
+                                <span class="project-category">Motion Design</span>
+                            </div>
+                            <p class="project-brief">Kinetic typography, animated vector assets, and UI overlays.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="work-item" 
+                        data-category="travel"
+                        data-video="2.mp4"
+                        data-title="Nayaab Goa Outing"
+                        data-desc="A playful, fast-paced travel edit capturing the Nayaab team's trip to Goa. Seamlessly blending energetic photo transitions, warm sun-drenched color grades, and lighthearted beat cuts."
+                        data-role="Colorist & Travel Montage Director"
+                        data-duration="0:45"
+                        data-tools="DaVinci Resolve, Premiere Pro, Lightroom"
+                        data-spec="1080p | 30fps | 16:9">
+                        <div class="video-preview-box">
+                            <video src="2.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
+                            <span class="duration-tag">0:45</span>
+                            <div class="play-indicator">▶ Play</div>
+                        </div>
+                        <div class="work-caption">
+                            <div class="caption-header">
+                                <h3 class="project-title">Nayaab Goa Outing</h3>
+                                <span class="project-category">Color & Travel</span>
+                            </div>
+                            <p class="project-brief">Warm color calibration, aesthetic photo transitions, and upbeat music cuts.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="work-item" 
+                        data-category="doc"
+                        data-video="3.mp4"
+                        data-title="SB Queens Dental Checkup"
+                        data-desc="Comprehensive healthcare coverage documenting student health awareness at SB Queens International School. Focused on clean aesthetic pacing, reassuring tones, and organic event storytelling."
+                        data-role="Documentary Editor & Post-Producer"
+                        data-duration="3:10"
+                        data-tools="Premiere Pro, After Effects, Photoshop"
+                        data-spec="1080p | 24fps | 16:9">
+                        <div class="video-preview-box">
+                            <video src="3.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
+                            <span class="duration-tag">3:10</span>
+                            <div class="play-indicator">▶ Play</div>
+                        </div>
+                        <div class="work-caption">
+                            <div class="caption-header">
+                                <h3 class="project-title">SB Queens Dental Checkup</h3>
+                                <span class="project-category">Documentary</span>
+                            </div>
+                            <p class="project-brief">Documentary narrative sequencing, clean color grading, and organic sound flow.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="work-item" 
+                        data-category="commercial doc"
+                        data-video="4.mp4"
+                        data-title="SB Queens School Highlights"
+                        data-desc="A high-energy aesthetic compilation showcasing student achievements, athletic events, and campus culture. Engineered for maximum digital engagement and social distribution."
+                        data-role="Promo Highlight Specialist"
+                        data-duration="1:30"
+                        data-tools="Premiere Pro, After Effects, Audition"
+                        data-spec="1080p | 30fps | 16:9">
+                        <div class="video-preview-box">
+                            <video src="4.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
+                            <span class="duration-tag">1:30</span>
+                            <div class="play-indicator">▶ Play</div>
+                        </div>
+                        <div class="work-caption">
+                            <div class="caption-header">
+                                <h3 class="project-title">SB Queens School Highlights</h3>
+                                <span class="project-category">Event Promo</span>
+                            </div>
+                            <p class="project-brief">Fast-paced rhythmic cutting, visual text highlights, and punchy audio design.</p>
+                        </div>
+                    </article>
+
+                    <!-- Project 6 -->
+                    <article class="work-item" 
+                        data-category="commercial doc"
+                        data-video="5.mp4"
+                        data-title="SB Queens Classroom Promo"
+                        data-desc="Warm and engaging commercial clip capturing interactive educational activities, student smiles, and early childhood learning. Features gentle close-up framing and bright, optimistic tones."
+                        data-role="Classroom Showcase Producer"
+                        data-duration="1:00"
+                        data-tools="Premiere Pro, Illustrator, Photoshop"
+                        data-spec="1080p | 30fps | 16:9">
+                        <div class="video-preview-box">
+                            <video src="5.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
+                            <span class="duration-tag">1:00</span>
+                            <div class="play-indicator">▶ Play</div>
+                        </div>
+                        <div class="work-caption">
+                            <div class="caption-header">
+                                <h3 class="project-title">SB Queens Classroom Promo</h3>
+                                <span class="project-category">Commercial</span>
+                            </div>
+                            <p class="project-brief">Macro close-ups, bright optimistic grading, and smooth visual overlays.</p>
+                        </div>
+                    </article>
+
+                </div>
             </div>
+        </section>
+
+        <!-- About & Core Capabilities -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-narrative">
+                        <h2 class="section-title">Approach</h2>
+                        <p class="about-text">
+                            Great editing is invisible. It’s about feeling the cadence of an idea, holding a frame just long enough to land an emotion, and cutting with surgical intention.
+                        </p>
+                        <p class="about-text">
+                            With hands-on experience spanning commercial campaigns, educational series with 500K+ organic views, and startup brand promos, I direct the entire post-production pipeline—from story assembly to final sound mixing and DaVinci color grading.
+                        </p>
+                    </div>
+
+                    <div class="skills-clean">
+                        <h3 class="skills-subheading">Capabilities</h3>
+                        <ul class="skills-pill-list">
+                            <li>Video Editing</li>
+                            <li>Motion Graphics</li>
+                            <li>DaVinci Resolve Grading</li>
+                            <li>Sound Design & Mixing</li>
+                            <li>Retention Pacing</li>
+                            <li>Kinetic Typography</li>
+                            <li>Visual Effects</li>
+                            <li>2D/3D Animation</li>
+                        </ul>
+
+                        <h3 class="skills-subheading" style="margin-top: 2rem;">Software</h3>
+                        <p class="software-line">
+                            DaVinci Resolve Studio • Adobe Premiere Pro • Adobe After Effects • Adobe Audition • Photoshop • Illustrator • Blender • Civil 3D
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience List -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <div class="section-intro">
+                    <h2 class="section-title">Experience</h2>
+                    <p class="section-desc">Timeline of creative roles and collaborations.</p>
+                </div>
+
+                <div class="experience-list">
+                    <!-- 1 -->
+                    <div class="exp-row">
+                        <div class="exp-period">08/2026 – 09/2026</div>
+                        <div class="exp-role-company">
+                            <h3 class="exp-role">Video Editor</h3>
+                            <span class="exp-company">Zarvonis Ventures • Bangalore (On-site)</span>
+                        </div>
+                        <div class="exp-desc">
+                            Produced fast-paced digital brand campaigns in Premiere Pro with generative AI ideation, precision sound mixing, and color grading.
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="exp-row">
+                        <div class="exp-period">04/2026 – Present</div>
+                        <div class="exp-role-company">
+                            <h3 class="exp-role">Editor & Motion Designer</h3>
+                            <span class="exp-company">Nayaab • Remote</span>
+                        </div>
+                        <div class="exp-desc">
+                            Directing post-production for startup branding campaigns, motion graphics in After Effects, and color grading pipelines in DaVinci Resolve.
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="exp-row">
+                        <div class="exp-period">07/2025 – 08/2026</div>
+                        <div class="exp-role-company">
+                            <h3 class="exp-role">Content Creator & Editor</h3>
+                            <span class="exp-company">SB Queens Int School • Srinagar</span>
+                        </div>
+                        <div class="exp-desc">
+                            Created documentary event coverage, social media reels, and healthcare awareness campaigns.
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="exp-row">
+                        <div class="exp-period">03/2025 – 06/2025</div>
+                        <div class="exp-role-company">
+                            <h3 class="exp-role">Content Creator & Editor</h3>
+                            <span class="exp-company">RP School Srinagar • Srinagar</span>
+                        </div>
+                        <div class="exp-desc">
+                            Edited educational announcements, curriculum highlights, and school community promos.
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="exp-row">
+                        <div class="exp-period">2024 – Present</div>
+                        <div class="exp-role-company">
+                            <h3 class="exp-role">Animation & Post Specialist</h3>
+                            <span class="exp-company">YouTube Channels • 500K+ Organic Views</span>
+                        </div>
+                        <div class="exp-desc">
+                            Produced retention-optimized educational videos with custom sound design, animations, and pacing frameworks.
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="exp-row">
+                        <div class="exp-period">08/2022 – 11/2022</div>
+                        <div class="exp-role-company">
+                            <h3 class="exp-role">Civil Drafting Intern</h3>
+                            <span class="exp-company">LALA Construction • Kashmir</span>
+                        </div>
+                        <div class="exp-desc">
+                            Civil alignment and terrain drafting in AutoCAD and Civil 3D, instilling rigorous attention to detail.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container contact-box">
+                <h2 class="contact-title">Let’s collaborate.</h2>
+                <p class="contact-sub">
+                    Available for commercial video editing, motion design, and color grading commissions.
+                </p>
+                <div class="contact-row">
+                    <a href="mailto:fatimaishrat39@gmail.com" class="email-link">fatimaishrat39@gmail.com</a>
+                    <button class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address">
+                        <span id="copyBtnText">Copy</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <span>© 2026 Ishrat Fatima</span>
+            <span>Video Editor & Motion Designer</span>
+            <a href="#home" class="to-top-link">Top ↑</a>
         </div>
     </footer>
 
-    <!-- Cinematic Video Lightbox Modal -->
-    <div id="video-lightbox" class="lightbox">
-        <div class="lightbox-overlay"></div>
-        <div class="lightbox-content">
-            <button class="lightbox-close" aria-label="Close video player">&times;</button>
-            <div class="lightbox-video-wrapper">
-                <video id="lightbox-video" controls playsinline></video>
-                <div class="audio-tip">Volume On // Experience Sound Design</div>
+    <!-- Minimal Video Modal -->
+    <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="Video Player">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+            <div class="modal-video-wrap">
+                <video id="modalVideo" controls playsinline preload="auto"></video>
             </div>
-            <div class="lightbox-details-grid">
-                <div class="lightbox-desc-panel">
-                    <h3 id="lightbox-title">Video Title</h3>
-                    <p id="lightbox-description">Video Description goes here.</p>
+            <div class="modal-details">
+                <div class="modal-info">
+                    <h3 id="modalTitle" class="modal-title">Project Title</h3>
+                    <p id="modalDesc" class="modal-desc">Project Description</p>
                 </div>
-                <div class="lightbox-spec-panel">
-                    <h4 class="spec-section-title">Project Specifications</h4>
-                    <table class="spec-table">
-                        <tr>
-                            <td>Role</td>
-                            <td id="lightbox-role">Lead Editor</td>
-                        </tr>
-                        <tr>
-                            <td>Duration</td>
-                            <td id="lightbox-duration">1:00</td>
-                        </tr>
-                        <tr>
-                            <td>Software</td>
-                            <td id="lightbox-tools">Adobe Premiere Pro</td>
-                        </tr>
-                        <tr>
-                            <td>Specs</td>
-                            <td id="lightbox-spec">1080p | 16:9</td>
-                        </tr>
-                    </table>
+                <div class="modal-specs">
+                    <div class="spec-row">
+                        <span class="spec-label">Role</span>
+                        <span class="spec-value" id="modalRole">Lead Editor</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Duration</span>
+                        <span class="spec-value" id="modalDuration">1:00</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Tools</span>
+                        <span class="spec-value" id="modalTools">Premiere Pro, After Effects</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Format</span>
+                        <span class="spec-value" id="modalSpec">1080p | 16:9</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
-</body>
+    <!-- Toast -->
+    <div id="toast" class="toast-popup" aria-live="polite"></div>
 
+    <script src="script.js?v=4.0"></script>
+</body>
 </html>

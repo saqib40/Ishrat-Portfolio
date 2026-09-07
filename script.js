@@ -1,189 +1,201 @@
 document.addEventListener('DOMContentLoaded', function() {
     // --- Mobile Menu Toggle ---
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.editorial-nav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-    if (menuToggle && nav) {
+    if (menuToggle && navLinks) {
         menuToggle.addEventListener('click', function() {
-            nav.classList.toggle('nav-open');
-            menuToggle.textContent = nav.classList.contains('nav-open') ? 'Close' : 'Menu';
-            
-            // Toggle body scrolling when menu is open
-            if (nav.classList.contains('nav-open')) {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open');
+            if (navLinks.classList.contains('open')) {
                 document.body.style.overflow = 'hidden';
             } else {
                 document.body.style.overflow = '';
             }
         });
 
-        // Close menu when clicking navigation links
-        const navUlLinks = nav.querySelectorAll('ul li a');
-        navUlLinks.forEach(link => {
+        navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', function() {
-                nav.classList.remove('nav-open');
-                menuToggle.textContent = 'Menu';
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
                 document.body.style.overflow = '';
             });
         });
     }
 
-    // --- Smooth Scrolling for navigation links ---
-    const navLinks = document.querySelectorAll('nav ul li a');
-
-    for (const link of navLinks) {
+    // --- Smooth Scrolling for In-Page Links ---
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
             const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
+            if (targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                const offset = 80;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = target.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
 
-            if (targetElement) {
                 window.scrollTo({
-                    top: targetElement.offsetTop - 70, // Adjust for fixed nav height
+                    top: offsetPosition,
                     behavior: 'smooth'
                 });
             }
         });
-    }
+    });
 
-    // Smooth scrolling for the Hero CTA button
-    const ctaButtons = document.querySelectorAll('.hero-cta .btn, .intro-text .btn');
-    ctaButtons.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            if (targetId && targetId.startsWith('#')) {
-                e.preventDefault();
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 70,
-                        behavior: 'smooth'
-                    });
+    // --- Category Filter ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workItems = document.querySelectorAll('.work-item');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.getAttribute('data-filter');
+
+            workItems.forEach(item => {
+                const category = item.getAttribute('data-category') || '';
+                if (filter === 'all' || category.includes(filter)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
                 }
-            }
-        });
-    });
-
-    // --- High-Performance Scroll Reveal (Intersection Observer) ---
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                // Unobserve after showing to prevent layout thrashing on fast scrolls
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        root: null, // viewport
-        threshold: 0.1, // trigger when 10% visible
-        rootMargin: '0px 0px -50px 0px' // offset triggers slightly before entering
-    });
-
-    revealElements.forEach(el => {
-        revealObserver.observe(el);
-    });
-
-    // --- Video Card Hover Preview & Cinematic Lightbox ---
-    const cards = document.querySelectorAll('.work-card');
-    const lightbox = document.getElementById('video-lightbox');
-    const lightboxVideo = document.getElementById('lightbox-video');
-    const lightboxTitle = document.getElementById('lightbox-title');
-    const lightboxDescription = document.getElementById('lightbox-description');
-    
-    // Lightbox Spec Table Elements
-    const lightboxRole = document.getElementById('lightbox-role');
-    const lightboxDuration = document.getElementById('lightbox-duration');
-    const lightboxTools = document.getElementById('lightbox-tools');
-    const lightboxSpec = document.getElementById('lightbox-spec');
-    
-    const lightboxClose = document.querySelector('.lightbox-close');
-    const lightboxOverlay = document.querySelector('.lightbox-overlay');
-
-    cards.forEach(card => {
-        const video = card.querySelector('video');
-
-        // Hover to play preview (muted, starting from 0)
-        card.addEventListener('mouseenter', function() {
-            if (video) {
-                video.currentTime = 0;
-                video.play().catch(error => {
-                    console.log("Preview autoplay blocked or interrupted:", error);
-                });
-            }
-        });
-
-        // Mouse leave to pause and reset preview to cover frame (0.1s)
-        card.addEventListener('mouseleave', function() {
-            if (video) {
-                video.pause();
-                video.currentTime = 0.1;
-            }
-        });
-
-        // Click to open Cinematic Lightbox Modal with Full Specs
-        card.addEventListener('click', function() {
-            const videoSrc = card.getAttribute('data-video');
-            const title = card.getAttribute('data-title');
-            const desc = card.getAttribute('data-desc');
-            const role = card.getAttribute('data-role') || 'Lead Editor';
-            const duration = card.getAttribute('data-duration') || '1:00';
-            const tools = card.getAttribute('data-tools') || 'Adobe Premiere Pro';
-            const spec = card.getAttribute('data-spec') || '1080p | 16:9';
-
-            // Pause hover preview on click
-            if (video) {
-                video.pause();
-            }
-
-            // Populate text content & specs
-            lightboxTitle.textContent = title;
-            lightboxDescription.textContent = desc;
-            lightboxRole.textContent = role;
-            lightboxDuration.textContent = duration;
-            lightboxTools.textContent = tools;
-            lightboxSpec.textContent = spec;
-
-            // Load new video URL cleanly & unmute
-            lightboxVideo.src = videoSrc;
-            lightboxVideo.muted = false;
-
-            // Display Lightbox and apply active class for transitions
-            lightbox.style.display = 'flex';
-            lightbox.offsetHeight; // force reflow
-            lightbox.classList.add('active');
-
-            // Play the active showcase video
-            lightboxVideo.play().catch(error => {
-                console.log("Lightbox autoplay failed:", error);
             });
         });
     });
 
-    // Close Lightbox function
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        lightboxVideo.pause();
-        
-        // Wait for CSS fade out animation, then clear src and hide
+    // --- Video Hover Playback ---
+    workItems.forEach(item => {
+        const video = item.querySelector('video');
+        if (!video) return;
+
+        item.addEventListener('mouseenter', function() {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+        });
+
+        item.addEventListener('mouseleave', function() {
+            video.pause();
+            video.currentTime = 0.1;
+        });
+    });
+
+    // --- Video Modal ---
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalRole = document.getElementById('modalRole');
+    const modalDuration = document.getElementById('modalDuration');
+    const modalTools = document.getElementById('modalTools');
+    const modalSpec = document.getElementById('modalSpec');
+    const modalClose = document.getElementById('modalClose');
+    const modalBackdrop = modal ? modal.querySelector('.modal-backdrop') : null;
+
+    function openModal(item) {
+        if (!modal) return;
+        const videoSrc = item.getAttribute('data-video');
+        const title = item.getAttribute('data-title');
+        const desc = item.getAttribute('data-desc');
+        const role = item.getAttribute('data-role') || 'Lead Video Editor';
+        const duration = item.getAttribute('data-duration') || '1:00';
+        const tools = item.getAttribute('data-tools') || 'Adobe Premiere Pro';
+        const spec = item.getAttribute('data-spec') || '1080p | 16:9';
+
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalDesc) modalDesc.textContent = desc;
+        if (modalRole) modalRole.textContent = role;
+        if (modalDuration) modalDuration.textContent = duration;
+        if (modalTools) modalTools.textContent = tools;
+        if (modalSpec) modalSpec.textContent = spec;
+
+        if (modalVideo) {
+            modalVideo.src = videoSrc;
+            modalVideo.muted = false;
+            modalVideo.play().catch(() => {});
+        }
+
+        modal.style.display = 'flex';
+        modal.offsetHeight; // reflow
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('active');
+        if (modalVideo) {
+            modalVideo.pause();
+        }
         setTimeout(() => {
-            lightboxVideo.src = '';
-            lightbox.style.display = 'none';
-        }, 400); // matches CSS animation duration
+            if (modalVideo) modalVideo.src = '';
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }, 250);
     }
 
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', closeLightbox);
-    }
-    if (lightboxOverlay) {
-        lightboxOverlay.addEventListener('click', closeLightbox);
-    }
+    workItems.forEach(item => {
+        item.addEventListener('click', function() {
+            openModal(item);
+        });
+    });
 
-    // Support escape key to close lightbox
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-            closeLightbox();
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+            closeModal();
         }
     });
+
+    // --- Copy Email Button ---
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const toast = document.getElementById('toast');
+    const emailAddress = 'fatimaishrat39@gmail.com';
+
+    function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2800);
+    }
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(emailAddress).then(() => {
+                    if (copyBtnText) copyBtnText.textContent = 'Copied!';
+                    showToast('Copied email to clipboard');
+                    setTimeout(() => {
+                        if (copyBtnText) copyBtnText.textContent = 'Copy';
+                    }, 2000);
+                }).catch(() => {
+                    fallbackCopy(emailAddress);
+                });
+            } else {
+                fallbackCopy(emailAddress);
+            }
+        });
+    }
+
+    function fallbackCopy(text) {
+        const temp = document.createElement('input');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+            document.execCommand('copy');
+            showToast('Copied email to clipboard');
+        } catch (e) {
+            window.location.href = `mailto:${text}`;
+        }
+        document.body.removeChild(temp);
+    }
 });
-
-
