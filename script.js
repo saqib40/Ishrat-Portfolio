@@ -1,201 +1,231 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // --- Mobile Menu Toggle ---
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+document.addEventListener('DOMContentLoaded', () => {
+  const isFileProtocol = window.location.protocol === 'file:';
 
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', function() {
-            navLinks.classList.toggle('open');
-            menuToggle.classList.toggle('open');
-            if (navLinks.classList.contains('open')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = '';
-            }
-        });
+  // Ensure hero text and reveal sections render immediately over file:// where ES modules are CORS-blocked
+  if (isFileProtocol) {
+    document.documentElement.classList.add('m-enter-done', 'mo-safe');
+  }
 
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function() {
-                navLinks.classList.remove('open');
-                menuToggle.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        });
+  const dialog = document.getElementById('reelDialog');
+  const video = document.getElementById('reelVideo');
+  const closeBtn = document.getElementById('reelClose');
+  const titleEl = document.getElementById('reelTitle');
+  const descEl = document.getElementById('reelDesc');
+  const roleEl = document.getElementById('reelRole');
+  const durEl = document.getElementById('reelDuration');
+  const toolsEl = document.getElementById('reelTools');
+  const specEl = document.getElementById('reelSpec');
+
+  function openReel(el) {
+    if (!dialog || typeof dialog.showModal !== 'function' || !el || !el.dataset.video) return false;
+    if (titleEl) titleEl.textContent = el.dataset.title || '';
+    if (descEl) descEl.textContent = el.dataset.desc || '';
+    if (roleEl) roleEl.textContent = el.dataset.role || '';
+    if (durEl) durEl.textContent = el.dataset.duration || '';
+    if (toolsEl) toolsEl.textContent = el.dataset.tools || '';
+    if (specEl) specEl.textContent = el.dataset.spec || '';
+    if (video) {
+      video.src = el.dataset.video;
+      dialog.showModal();
+      video.play().catch(() => {});
     }
+    return true;
+  }
 
-    // --- Smooth Scrolling for In-Page Links ---
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            const target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                const offset = 80;
-                const bodyRect = document.body.getBoundingClientRect().top;
-                const elementRect = target.getBoundingClientRect().top;
-                const elementPosition = elementRect - bodyRect;
-                const offsetPosition = elementPosition - offset;
+  function closeReel() {
+    if (!dialog) return;
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    if (dialog.open) dialog.close();
+  }
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
+  // Sync the right-hand preview stage (#workStage) and (over file://) the [data-peek-for] frame
+  const workRoot = document.querySelector('#work [data-peek]');
+  const workRows = workRoot ? [...workRoot.querySelectorAll('[data-peek-to]')] : [];
+  const workPics = workRoot ? [...workRoot.querySelectorAll('[data-peek-for]')] : [];
+  const workStage = document.getElementById('workStage');
+  const workStageLabel = document.getElementById('workStageLabel');
+
+  function rowDataSource(row) {
+    if (!row) return null;
+    return row.matches('[data-video]') ? row : (row.querySelector('[data-video]') || row);
+  }
+
+  function syncPeekVisuals(row) {
+    if (!row || !workPics.length) return;
+    const key = row.dataset.peekTo;
+    const target = workPics.find(pic => pic.dataset.peekFor === key);
+    if (!target) return;
+    const wide = window.matchMedia('(min-width: 1024px)').matches;
+    workRows.forEach(item => item.classList.toggle('is-on', wide && item === row));
+    workPics.forEach(pic => { pic.hidden = pic !== target; });
+  }
+
+  function syncStage(row) {
+    const srcEl = rowDataSource(row);
+    if (!srcEl || !workStage) return;
+    const keys = ['video', 'title', 'desc', 'role', 'duration', 'tools', 'spec'];
+    for (const key of keys) {
+      if (srcEl.dataset[key] !== undefined) workStage.dataset[key] = srcEl.dataset[key];
+    }
+    if (srcEl.dataset.video) workStage.setAttribute('href', srcEl.dataset.video);
+    workStage.setAttribute('aria-label', `Play ${srcEl.dataset.title || 'video'}`);
+    if (workStageLabel) {
+      workStageLabel.textContent = `${srcEl.dataset.title || 'Watch cut'} · ${srcEl.dataset.duration || ''}`.replace(/ · $/, '');
+    }
+  }
+
+  if (workRows.length) {
+    if (isFileProtocol) {
+      workPics.forEach(pic => { if (pic.loading === 'lazy') pic.loading = 'eager'; });
+      syncPeekVisuals(workRows[0]);
+    } else if (window.innerWidth >= 1024) {
+      workRows[0].classList.add('is-on');
+    }
+    syncStage(workRows[0]);
+    workRows.forEach(row => {
+      row.addEventListener('pointerenter', () => {
+        if (isFileProtocol) syncPeekVisuals(row);
+        syncStage(row);
+      });
+      row.addEventListener('focusin', () => {
+        if (isFileProtocol) syncPeekVisuals(row);
+        syncStage(row);
+      });
     });
+  }
 
-    // --- Category Filter ---
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const workItems = document.querySelectorAll('.work-item');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-
-            const filter = this.getAttribute('data-filter');
-
-            workItems.forEach(item => {
-                const category = item.getAttribute('data-category') || '';
-                if (filter === 'all' || category.includes(filter)) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        });
+  // Every trigger with data-video opens the modal player cleanly
+  document.querySelectorAll('[data-video]').forEach(el => {
+    el.addEventListener('click', e => {
+      const parentRow = el.closest('#work [data-peek-to]');
+      if (parentRow) {
+        if (isFileProtocol) syncPeekVisuals(parentRow);
+        syncStage(parentRow);
+      }
+      if (openReel(el)) e.preventDefault();
     });
-
-    // --- Video Hover Playback ---
-    workItems.forEach(item => {
-        const video = item.querySelector('video');
-        if (!video) return;
-
-        item.addEventListener('mouseenter', function() {
-            video.currentTime = 0;
-            video.play().catch(() => {});
-        });
-
-        item.addEventListener('mouseleave', function() {
-            video.pause();
-            video.currentTime = 0.1;
-        });
-    });
-
-    // --- Video Modal ---
-    const modal = document.getElementById('videoModal');
-    const modalVideo = document.getElementById('modalVideo');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalRole = document.getElementById('modalRole');
-    const modalDuration = document.getElementById('modalDuration');
-    const modalTools = document.getElementById('modalTools');
-    const modalSpec = document.getElementById('modalSpec');
-    const modalClose = document.getElementById('modalClose');
-    const modalBackdrop = modal ? modal.querySelector('.modal-backdrop') : null;
-
-    function openModal(item) {
-        if (!modal) return;
-        const videoSrc = item.getAttribute('data-video');
-        const title = item.getAttribute('data-title');
-        const desc = item.getAttribute('data-desc');
-        const role = item.getAttribute('data-role') || 'Lead Video Editor';
-        const duration = item.getAttribute('data-duration') || '1:00';
-        const tools = item.getAttribute('data-tools') || 'Adobe Premiere Pro';
-        const spec = item.getAttribute('data-spec') || '1080p | 16:9';
-
-        if (modalTitle) modalTitle.textContent = title;
-        if (modalDesc) modalDesc.textContent = desc;
-        if (modalRole) modalRole.textContent = role;
-        if (modalDuration) modalDuration.textContent = duration;
-        if (modalTools) modalTools.textContent = tools;
-        if (modalSpec) modalSpec.textContent = spec;
-
-        if (modalVideo) {
-            modalVideo.src = videoSrc;
-            modalVideo.muted = false;
-            modalVideo.play().catch(() => {});
+    if (el.tagName === 'LI') {
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (openReel(el)) e.preventDefault();
         }
+      });
+    }
+  });
 
-        modal.style.display = 'flex';
-        modal.offsetHeight; // reflow
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+  // Mobile nav drawer and brief form fallback when running directly via file://
+  if (isFileProtocol) {
+    const nav = document.querySelector('.nav');
+    const toggle = nav?.querySelector('.nav__toggle');
+    if (nav && toggle) {
+      const setOpen = open => {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.documentElement.classList.toggle('nav-locked', open);
+      };
+      toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+      nav.addEventListener('click', e => {
+        if (nav.classList.contains('is-open') && e.target.closest('a[href]')) setOpen(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
+      });
     }
 
-    function closeModal() {
-        if (!modal) return;
-        modal.classList.remove('active');
-        if (modalVideo) {
-            modalVideo.pause();
-        }
-        setTimeout(() => {
-            if (modalVideo) modalVideo.src = '';
-            modal.style.display = 'none';
-            document.body.style.overflow = '';
-        }, 250);
-    }
-
-    workItems.forEach(item => {
-        item.addEventListener('click', function() {
-            openModal(item);
+    const form = document.querySelector('#brief form');
+    if (form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const fields = [...form.querySelectorAll('input[required], textarea[required]')];
+        let firstInvalid = null;
+        fields.forEach(input => {
+          const valid = input.checkValidity() && input.value.trim().length > 0;
+          const errId = input.getAttribute('aria-describedby');
+          const errEl = errId ? document.getElementById(errId) : null;
+          input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+          if (errEl) errEl.hidden = valid;
+          if (!valid && !firstInvalid) firstInvalid = input;
         });
-    });
-
-    if (modalClose) modalClose.addEventListener('click', closeModal);
-    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-            closeModal();
+        const status = form.querySelector('[data-form-status]');
+        if (firstInvalid) {
+          firstInvalid.focus();
+          if (status) status.textContent = '';
+          return;
         }
+        if (status) status.textContent = form.dataset.sent || 'Your project brief is in. I reply within one working day.';
+        form.reset();
+      });
+    }
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeReel);
+  if (dialog) {
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) closeReel();
     });
+    dialog.addEventListener('close', () => {
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+      }
+    });
+  }
 
-    // --- Copy Email Button ---
-    const copyBtn = document.getElementById('copyEmailBtn');
-    const copyBtnText = document.getElementById('copyBtnText');
-    const toast = document.getElementById('toast');
-    const emailAddress = 'fatimaishrat39@gmail.com';
+  // Copy email control
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyStatus = document.getElementById('copyStatus');
+  const email = 'fatimaishrat39@gmail.com';
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied';
+        if (copyStatus) copyStatus.textContent = 'Copied fatimaishrat39@gmail.com';
+      } catch {
+        if (copyStatus) copyStatus.textContent = email;
+      }
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy email';
+      }, 2000);
+    });
+  }
 
-    function showToast(msg) {
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2800);
+  // Mark active section link in the navigation bar as the visitor scrolls
+  const navLinks = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
+  const trackedSections = navLinks
+    .map(link => {
+      const id = link.getAttribute('href').slice(1);
+      const sec = document.getElementById(id);
+      return sec ? { id, sec, link } : null;
+    })
+    .filter(Boolean);
+
+  function updateCurrentNav() {
+    if (!trackedSections.length) return;
+    const probe = window.scrollY + window.innerHeight * 0.35;
+    let active = null;
+    for (const item of trackedSections) {
+      if (item.sec.offsetTop <= probe && item.sec.offsetTop + item.sec.offsetHeight > window.scrollY + 80) {
+        active = item;
+      }
     }
-
-    if (copyBtn) {
-        copyBtn.addEventListener('click', function() {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(emailAddress).then(() => {
-                    if (copyBtnText) copyBtnText.textContent = 'Copied!';
-                    showToast('Copied email to clipboard');
-                    setTimeout(() => {
-                        if (copyBtnText) copyBtnText.textContent = 'Copy';
-                    }, 2000);
-                }).catch(() => {
-                    fallbackCopy(emailAddress);
-                });
-            } else {
-                fallbackCopy(emailAddress);
-            }
-        });
+    if (!active && window.scrollY > trackedSections[0].sec.offsetTop * 0.5) {
+      active = trackedSections.findLast(item => item.sec.offsetTop <= probe) || null;
     }
-
-    function fallbackCopy(text) {
-        const temp = document.createElement('input');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-            document.execCommand('copy');
-            showToast('Copied email to clipboard');
-        } catch (e) {
-            window.location.href = `mailto:${text}`;
-        }
-        document.body.removeChild(temp);
+    for (const item of trackedSections) {
+      if (active && item.link === active.link) {
+        item.link.setAttribute('aria-current', 'page');
+      } else {
+        item.link.removeAttribute('aria-current');
+      }
     }
+  }
+
+  window.addEventListener('scroll', updateCurrentNav, { passive: true });
+  window.addEventListener('resize', updateCurrentNav, { passive: true });
+  updateCurrentNav();
 });

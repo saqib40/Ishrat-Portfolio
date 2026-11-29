@@ -1,417 +1,1205 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ishrat Fatima — Video Editor & Motion Designer</title>
-    <meta name="description" content="Portfolio of Ishrat Fatima, Video Editor & Motion Designer specializing in commercial editing, motion graphics, color grading, and sound design.">
-    <link rel="stylesheet" href="style.css?v=4.1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ishrat Fatima: Video editor and motion designer</title>
+  <meta name="description"
+    content="Commercial video editing, kinetic motion graphics and DaVinci Resolve color grading for brands, educational channels and schools.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ishrat Fatima: Video editor and motion designer">
+  <meta property="og:description"
+    content="Commercial video editing, kinetic motion graphics and DaVinci Resolve color grading for brands, educational channels and schools.">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fafaf9">
+  <link rel="canonical" href="https://ishratfatima.me/">
+  <meta name="site-kind" content="other">
+  <meta name="page-type" content="service">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="assets/icons/icon.css">
+  <style>
+    :root {
+      --p-bg: #fafaf9;
+      --p-surface: #f2f2ef;
+      --p-ink: #111111;
+      --p-muted: #575754;
+      --p-accent: #111111;
+      --p-accent-ink: #fafaf9;
+      --p-action: #111111;
+      --p-action-ink: #fafaf9;
+      --p-inv-bg: #111111;
+      --p-inv-surface: #1e1e1e;
+      --p-inv-ink: #fafaf9;
+      --p-inv-muted: #989897;
+      --p-inv-accent: #fafaf9;
+      --p-inv-accent-ink: #111111;
+      --p-inv-action: #fafaf9;
+      --p-inv-action-ink: #111111;
+      --font-display: "Instrument Sans", system-ui, sans-serif;
+      --font-text: "Instrument Sans", system-ui, sans-serif;
+      --display-weight: 400;
+      --display-tracking: -0.028em;
+      --display-tracking-xl: -0.036em;
+      --ly-scale: 1;
+    }
+
+    .hero--split .hero__media>picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero--split .hero__media img {
+      object-position: 50% 16%;
+    }
+
+    .hero__kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--t-small);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero__kicker .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      flex: none;
+    }
+
+    #featured .tile {
+      --tile-ratio: 16 / 10;
+    }
+
+    #featured .tile>p {
+      color: var(--muted);
+      font-size: var(--t-small);
+    }
+
+    .frame-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .frame-trigger>img,
+    .frame-trigger>.frame__img {
+      transition: transform 500ms var(--ease);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+      .frame-trigger:hover>img,
+      .frame-trigger:hover>.frame__img {
+        transform: scale(1.02);
+      }
+    }
+
+    .play-badge,
+    .frame>.play-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      top: auto;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgb(17 17 17 / 0.86);
+      color: #fafaf9;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+
+    .play-badge svg {
+      width: 10px;
+      height: 10px;
+      fill: currentColor;
+      flex: none;
+    }
+
+    #work [data-peek-to] {
+      cursor: pointer;
+    }
+
+    #work .rows>li {
+      display: block;
+      padding-block: 0;
+    }
+
+    #work .work-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--s-1) var(--s-5);
+      padding-block: 9px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #work .rows>li:first-child .work-row {
+      padding-top: 0;
+    }
+
+    #work [data-peek-to]:hover .rows__name,
+    #work [data-peek-to]:focus-within .rows__name {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--ink);
+    }
+
+    #work .work-row>p {
+      grid-column: 1;
+      font-size: var(--t-small);
+      color: var(--muted);
+    }
+
+    #work .work-row>.rows__value {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    #work .frame--fill {
+      height: clamp(340px, 54svh, 500px);
+    }
+
+    .cap-rows>li {
+      padding-block: 9px;
+    }
+
+    .cap-rows>li:first-child {
+      padding-top: 0;
+    }
+
+    .cap-rows>li>p {
+      font-size: var(--t-small);
+      color: var(--muted);
+    }
+
+    #about .ic-chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    #about .ic-chip {
+      width: 100%;
+      justify-content: flex-start;
+      min-width: 0;
+    }
+
+    .develop {
+      margin: 0;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      height: clamp(360px, 54svh, 520px);
+      background: var(--surface);
+    }
+
+    .develop>a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .develop img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+    }
+
+    #experience .rows>li {
+      padding-block: 7px;
+    }
+
+    #experience .rows>li:first-child {
+      padding-top: 0;
+    }
+
+    #experience .rows>li>p {
+      font-size: var(--t-small);
+      color: var(--muted);
+    }
+
+    .exp-frame {
+      margin: 0;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      height: clamp(360px, 54svh, 500px);
+    }
+
+    .brief-frame {
+      margin: 0;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      height: clamp(380px, 56svh, 540px);
+    }
+
+    .brief-card {
+      background: var(--surface);
+      padding: var(--s-5);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--line);
+    }
+
+    .brief-card .form {
+      gap: var(--s-3);
+    }
+
+    .brief-card .field {
+      min-width: 0;
+    }
+
+    .brief-card input,
+    .brief-card textarea {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .brief-card textarea {
+      min-height: 76px;
+    }
+
+    .brief-direct {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-3);
+    }
+
+    @media (min-width: 640px) {
+      #brief {
+        padding-bottom: var(--padt);
+      }
+    }
+
+    @media (min-width: 640px) and (max-width: 819px) {
+      footer#contact .closing__cta>.btn--xl {
+        height: var(--btn-h);
+        font: 500 var(--t-body)/1 var(--font-text);
+        letter-spacing: 0;
+      }
+    }
+
+    @media (max-width: 1279px) {
+      #about .ic-chip-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1023px) {
+      #featured .tile {
+        --tile-ratio: 3 / 4;
+      }
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+      :is(#work, #about, #experience, #brief) .grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gutter);
+      }
+
+      :is(#work, #about, #experience, #brief) .grid>.span-5,
+      :is(#work, #about, #experience, #brief) .grid>.span-6:first-child {
+        grid-column: 1 / span 5;
+      }
+
+      :is(#work, #about, #experience, #brief) .grid>.start-7 {
+        grid-column: 7 / -1;
+      }
+
+      #about .section-head,
+      #experience .section-head {
+        margin-bottom: var(--s-3);
+      }
+
+      #work .rows>li {
+        padding-block: 0;
+      }
+
+      #work .work-row {
+        padding-block: 5px;
+      }
+
+      .cap-rows>li {
+        padding-block: 5px;
+      }
+
+      #experience .rows>li {
+        padding-block: 3px;
+      }
+
+      :is(#experience, #about) .rows>li>p {
+        font-size: 12.5px;
+        line-height: 1.28;
+      }
+
+      #experience .rows__value {
+        white-space: nowrap;
+      }
+
+      #work .frame--fill,
+      .develop,
+      .exp-frame,
+      .brief-frame {
+        height: clamp(420px, 54svh, 640px);
+        margin-top: 0;
+        flex: none;
+      }
+    }
+
+    @media (max-width: 639px) {
+      :root {
+        --padt: 28px;
+        --padb: 28px;
+      }
+
+      main > section.hero.hero--split {
+        min-height: 0;
+        height: auto;
+        padding-top: calc(var(--nav) + 20px);
+        padding-bottom: 24px;
+      }
+
+      main > section.hero.hero--split .hero__media {
+        flex: none;
+        height: 290px;
+        min-height: 0;
+        margin-top: var(--s-4);
+      }
+
+      main > :is(section, .section):not(.hero, .section--hero) {
+        min-height: 0;
+        height: auto;
+        padding-top: 28px;
+        padding-bottom: 28px;
+        scroll-margin-top: var(--nav);
+      }
+
+      main > :is(section, .section):not(.hero, .section--hero) > .wrap {
+        flex: none;
+        height: auto;
+      }
+
+      #featured .section-head,
+      #work .section-head,
+      #about .section-head,
+      #experience .section-head,
+      #brief .section-head {
+        margin-bottom: var(--s-3);
+        gap: var(--s-1);
+      }
+
+      #featured .grid {
+        row-gap: var(--s-5);
+      }
+
+      #featured .tile {
+        --tile-ratio: 16 / 9;
+      }
+
+      #featured .tile>p {
+        font-size: var(--t-label);
+        line-height: 1.35;
+      }
+
+      #work .grid.fill {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-4);
+        height: auto;
+        flex: none;
+      }
+
+      :is(#about, #experience, #brief) .grid.fill {
+        flex: none;
+        height: auto;
+      }
+
+      #work .rows>li {
+        padding-block: 0;
+      }
+
+      #work .work-row {
+        padding-block: 7px;
+        min-height: 44px;
+        align-items: center;
+      }
+
+      #work [data-peek-to].is-on {
+        border-bottom-color: var(--line);
+      }
+
+      #work .work-row>p {
+        display: none;
+      }
+
+      #work .frame--fill {
+        flex: none;
+        width: 100%;
+        height: 280px;
+        min-height: 280px;
+        margin-top: 0;
+      }
+
+      #about .cap-rows>li {
+        padding-block: 7px;
+      }
+
+      #about .cap-rows>li>p {
+        display: none;
+      }
+
+      #about .stack-4 {
+        gap: var(--s-3);
+      }
+
+      #about .split-col {
+        gap: var(--s-3);
+      }
+
+      .develop {
+        height: 220px;
+        margin-top: var(--s-3);
+      }
+
+      #experience .rows>li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--s-2);
+        padding-block: 7px;
+      }
+
+      #experience .rows__name {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      #experience .rows>li>p {
+        display: none;
+      }
+
+      #experience .rows__value {
+        flex: none;
+        white-space: nowrap;
+        font-size: var(--t-small);
+      }
+
+      .exp-frame {
+        height: 240px;
+        margin-top: var(--s-3);
+      }
+
+      #brief .brief-card {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        border-radius: 0;
+      }
+
+      #brief .stack-4 {
+        gap: var(--s-2);
+      }
+
+      #brief .form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 8px;
+      }
+
+      #brief .form .field {
+        gap: 2px;
+      }
+
+      #brief .form .field--row {
+        grid-column: auto;
+        min-width: 0;
+      }
+
+      #brief .form input {
+        min-height: 44px;
+        height: 44px;
+        padding: 6px 10px;
+      }
+
+      #brief .form textarea {
+        min-height: 44px;
+        height: 44px;
+        padding: 6px 10px;
+      }
+
+      #copyStatus:empty {
+        display: none;
+      }
+
+      .brief-frame {
+        height: 240px;
+        margin-top: var(--s-3);
+      }
+
+      footer#contact {
+        min-height: 0;
+        height: auto;
+        padding-top: 36px;
+        padding-bottom: 36px;
+      }
+
+      footer#contact>.wrap {
+        flex: none;
+        height: auto;
+        justify-content: flex-start;
+        row-gap: var(--s-5);
+      }
+
+      footer#contact .closing__cta {
+        gap: var(--s-3);
+      }
+
+      footer#contact .closing__cta .section-head {
+        gap: var(--s-1);
+      }
+
+      footer#contact .closing__links {
+        gap: var(--s-2);
+      }
+
+      footer#contact .closing__links>.grid {
+        row-gap: var(--s-2);
+      }
+
+      footer#contact .closing__links>.grid>.span-4 {
+        gap: var(--s-1);
+      }
+
+      footer#contact .footer__legal {
+        padding-top: var(--s-2);
+      }
+    }
+
+    @media (max-width: 359px) {
+      #about .ic-chip-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #brief .form {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .reel-dialog {
+      margin: auto;
+      width: min(92vw, 960px);
+      max-height: 92svh;
+      padding: 0;
+      border: 1px solid color-mix(in oklab, var(--p-inv-ink) 18%, transparent);
+      border-radius: var(--r-lg);
+      background: var(--p-inv-bg);
+      color: var(--p-inv-ink);
+      overflow: auto;
+    }
+
+    .reel-dialog::backdrop {
+      background: rgb(17 17 17 / 0.84);
+    }
+
+    .reel-dialog__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      padding: var(--s-4) var(--s-5);
+      border-bottom: 1px solid color-mix(in oklab, var(--p-inv-ink) 14%, transparent);
+    }
+
+    .reel-dialog__close {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in oklab, var(--p-inv-ink) 22%, transparent);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--p-inv-ink);
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .reel-dialog__stage {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 64svh;
+    }
+
+    .reel-dialog__stage video {
+      width: 100%;
+      max-height: 64svh;
+      display: block;
+      object-fit: contain;
+    }
+
+    .reel-dialog__meta {
+      padding: var(--s-5);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--s-6);
+    }
+
+    .reel-dialog__specs {
+      display: grid;
+      gap: var(--s-2);
+      font-size: var(--t-small);
+      align-content: start;
+    }
+
+    .reel-dialog__specs div {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--s-4);
+      padding-bottom: var(--s-2);
+      border-bottom: 1px solid color-mix(in oklab, var(--p-inv-ink) 12%, transparent);
+    }
+
+    .reel-dialog__specs dt {
+      color: var(--p-inv-muted);
+    }
+
+    .reel-dialog__specs dd {
+      margin: 0;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 767px) {
+      .reel-dialog__meta {
+        grid-template-columns: 1fr;
+        gap: var(--s-4);
+      }
+    }
+  </style>
+  <script>document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)</script>
+  <script>document.documentElement.classList.add('mo-js'); setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 </head>
 
 <body>
-    <!-- Minimalist Navigation -->
-    <header class="site-header">
-        <nav class="nav-container">
-            <a href="#home" class="nav-logo">Ishrat Fatima</a>
-            
-            <button class="nav-toggle" id="menuToggle" aria-label="Toggle Navigation">
-                <span></span><span></span>
-            </button>
-
-            <ul class="nav-menu" id="navLinks">
-                <li><a href="#work">Work</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact" class="nav-contact-link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero-section">
-            <div class="container hero-layout">
-                <div class="hero-text">
-                    <div class="availability-badge">
-                        <span class="status-dot"></span>
-                        <span>Available for projects</span>
-                    </div>
-                    <h1 class="hero-headline">
-                        Video Editor &<br>Motion Designer
-                    </h1>
-                    <p class="hero-bio">
-                        Crafting high-retention visual stories through commercial cuts, kinetic motion graphics, and precision color grading.
-                    </p>
-                    <div class="hero-cta-group">
-                        <a href="#work" class="btn btn-primary">Selected Work ↓</a>
-                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-                    </div>
-                </div>
-
-                <div class="hero-media">
-                    <div class="portrait-frame">
-                        <img src="me2.jpeg" alt="Ishrat Fatima" class="portrait-img" onerror="this.onerror=null;this.src='https://placehold.co/400x500/141518/FFF?text=Ishrat+Fatima';">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Selected Work Section -->
-        <section id="work" class="section work-section">
-            <div class="container">
-                <div class="section-intro">
-                    <h2 class="section-title">Selected Work</h2>
-                    <p class="section-desc">Commercials, brand showcases, kinetic animations, and documentary projects.</p>
-                </div>
-
-                <!-- Minimal Category Filter -->
-                <div class="filter-bar">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="commercial">Commercial</button>
-                    <button class="filter-btn" data-filter="motion">Motion</button>
-                    <button class="filter-btn" data-filter="travel">Color & Travel</button>
-                    <button class="filter-btn" data-filter="doc">Documentary</button>
-                </div>
-
-                <!-- Work Grid -->
-                <div class="work-grid" id="workGrid">
-                    
-                    <!-- Project 1 -->
-                    <article class="work-item" 
-                        data-category="commercial"
-                        data-video="1.mp4"
-                        data-title="Nayaab Product Intro"
-                        data-desc="The official commercial launch showcase for Nayaab. Highlighting the team and product vision with polished corporate pacing, kinetic typography, and surgical voiceover mixing."
-                        data-role="Lead Video Editor & Graphics Designer"
-                        data-duration="2:15"
-                        data-tools="Premiere Pro, After Effects, Photoshop, Audition"
-                        data-spec="1080p | 30fps | 16:9">
-                        <div class="video-preview-box">
-                            <video src="1.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                            <span class="duration-tag">2:15</span>
-                            <div class="play-indicator">▶ Play</div>
-                        </div>
-                        <div class="work-caption">
-                            <div class="caption-header">
-                                <h3 class="project-title">Nayaab Product Intro</h3>
-                                <span class="project-category">Commercial</span>
-                            </div>
-                            <p class="project-brief">Corporate launch cut, dynamic title designs, and audio sync.</p>
-                        </div>
-                    </article>
-
-                    <!-- Project 2 -->
-                    <article class="work-item" 
-                        data-category="motion"
-                        data-video="0.mp4"
-                        data-title="Nayaab Motion Graphics"
-                        data-desc="Custom kinetic motion graphics and brand animation assets created for Nayaab. Seamlessly integrating animated UI mockups, text transitions, and kinetic graphics to enhance promotional content."
-                        data-role="Motion Designer & Video Editor"
-                        data-duration="0:23"
-                        data-tools="After Effects, Illustrator, Premiere Pro"
-                        data-spec="1080p | 30fps | 16:9">
-                        <div class="video-preview-box">
-                            <video src="0.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                            <span class="duration-tag">0:23</span>
-                            <div class="play-indicator">▶ Play</div>
-                        </div>
-                        <div class="work-caption">
-                            <div class="caption-header">
-                                <h3 class="project-title">Nayaab Motion Graphics</h3>
-                                <span class="project-category">Motion Design</span>
-                            </div>
-                            <p class="project-brief">Kinetic typography, animated vector assets, and UI overlays.</p>
-                        </div>
-                    </article>
-
-                    <!-- Project 3 -->
-                    <article class="work-item" 
-                        data-category="travel"
-                        data-video="2.mp4"
-                        data-title="Nayaab Goa Outing"
-                        data-desc="A playful, fast-paced travel edit capturing the Nayaab team's trip to Goa. Seamlessly blending energetic photo transitions, warm sun-drenched color grades, and lighthearted beat cuts."
-                        data-role="Colorist & Travel Montage Director"
-                        data-duration="0:45"
-                        data-tools="DaVinci Resolve, Premiere Pro, Lightroom"
-                        data-spec="1080p | 30fps | 16:9">
-                        <div class="video-preview-box">
-                            <video src="2.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                            <span class="duration-tag">0:45</span>
-                            <div class="play-indicator">▶ Play</div>
-                        </div>
-                        <div class="work-caption">
-                            <div class="caption-header">
-                                <h3 class="project-title">Nayaab Goa Outing</h3>
-                                <span class="project-category">Color & Travel</span>
-                            </div>
-                            <p class="project-brief">Warm color calibration, aesthetic photo transitions, and upbeat music cuts.</p>
-                        </div>
-                    </article>
-
-                    <!-- Project 4 -->
-                    <article class="work-item" 
-                        data-category="doc"
-                        data-video="3.mp4"
-                        data-title="SB Queens Dental Checkup"
-                        data-desc="Comprehensive healthcare coverage documenting student health awareness at SB Queens International School. Focused on clean aesthetic pacing, reassuring tones, and organic event storytelling."
-                        data-role="Documentary Editor & Post-Producer"
-                        data-duration="3:10"
-                        data-tools="Premiere Pro, After Effects, Photoshop"
-                        data-spec="1080p | 24fps | 16:9">
-                        <div class="video-preview-box">
-                            <video src="3.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                            <span class="duration-tag">3:10</span>
-                            <div class="play-indicator">▶ Play</div>
-                        </div>
-                        <div class="work-caption">
-                            <div class="caption-header">
-                                <h3 class="project-title">SB Queens Dental Checkup</h3>
-                                <span class="project-category">Documentary</span>
-                            </div>
-                            <p class="project-brief">Documentary narrative sequencing, clean color grading, and organic sound flow.</p>
-                        </div>
-                    </article>
-
-                    <!-- Project 5 -->
-                    <article class="work-item" 
-                        data-category="commercial doc"
-                        data-video="4.mp4"
-                        data-title="SB Queens School Highlights"
-                        data-desc="A high-energy aesthetic compilation showcasing student achievements, athletic events, and campus culture. Engineered for maximum digital engagement and social distribution."
-                        data-role="Promo Highlight Specialist"
-                        data-duration="1:30"
-                        data-tools="Premiere Pro, After Effects, Audition"
-                        data-spec="1080p | 30fps | 16:9">
-                        <div class="video-preview-box">
-                            <video src="4.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                            <span class="duration-tag">1:30</span>
-                            <div class="play-indicator">▶ Play</div>
-                        </div>
-                        <div class="work-caption">
-                            <div class="caption-header">
-                                <h3 class="project-title">SB Queens School Highlights</h3>
-                                <span class="project-category">Event Promo</span>
-                            </div>
-                            <p class="project-brief">Fast-paced rhythmic cutting, visual text highlights, and punchy audio design.</p>
-                        </div>
-                    </article>
-
-                    <!-- Project 6 -->
-                    <article class="work-item" 
-                        data-category="commercial doc"
-                        data-video="5.mp4"
-                        data-title="SB Queens Classroom Promo"
-                        data-desc="Warm and engaging commercial clip capturing interactive educational activities, student smiles, and early childhood learning. Features gentle close-up framing and bright, optimistic tones."
-                        data-role="Classroom Showcase Producer"
-                        data-duration="1:00"
-                        data-tools="Premiere Pro, Illustrator, Photoshop"
-                        data-spec="1080p | 30fps | 16:9">
-                        <div class="video-preview-box">
-                            <video src="5.mp4#t=0.1" loop muted playsinline preload="metadata"></video>
-                            <span class="duration-tag">1:00</span>
-                            <div class="play-indicator">▶ Play</div>
-                        </div>
-                        <div class="work-caption">
-                            <div class="caption-header">
-                                <h3 class="project-title">SB Queens Classroom Promo</h3>
-                                <span class="project-category">Commercial</span>
-                            </div>
-                            <p class="project-brief">Macro close-ups, bright optimistic grading, and smooth visual overlays.</p>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- About & Core Capabilities -->
-        <section id="about" class="section about-section">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="about-narrative">
-                        <h2 class="section-title">Approach</h2>
-                        <p class="about-text">
-                            Great editing is invisible. It’s about feeling the cadence of an idea, holding a frame just long enough to land an emotion, and cutting with surgical intention.
-                        </p>
-                        <p class="about-text">
-                            With hands-on experience spanning commercial campaigns, educational series with 500K+ organic views, and startup brand promos, I direct the entire post-production pipeline—from story assembly to final sound mixing and DaVinci color grading.
-                        </p>
-                    </div>
-
-                    <div class="skills-clean">
-                        <h3 class="skills-subheading">Capabilities</h3>
-                        <ul class="skills-pill-list">
-                            <li>Video Editing</li>
-                            <li>Motion Graphics</li>
-                            <li>DaVinci Resolve Grading</li>
-                            <li>Sound Design & Mixing</li>
-                            <li>Retention Pacing</li>
-                            <li>Kinetic Typography</li>
-                            <li>Visual Effects</li>
-                            <li>2D/3D Animation</li>
-                        </ul>
-
-                        <h3 class="skills-subheading" style="margin-top: 2rem;">Software</h3>
-                        <p class="software-line">
-                            DaVinci Resolve Studio • Adobe Premiere Pro • Adobe After Effects • Adobe Audition • Photoshop • Illustrator • Blender • Civil 3D
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience List -->
-        <section id="experience" class="section experience-section">
-            <div class="container">
-                <div class="section-intro">
-                    <h2 class="section-title">Experience</h2>
-                    <p class="section-desc">Timeline of creative roles and collaborations.</p>
-                </div>
-
-                <div class="experience-list">
-                    <!-- 1 -->
-                    <div class="exp-row">
-                        <div class="exp-period">08/2026 – 09/2026</div>
-                        <div class="exp-role-company">
-                            <h3 class="exp-role">Video Editor</h3>
-                            <span class="exp-company">Zarvonis Ventures • Bangalore (On-site)</span>
-                        </div>
-                        <div class="exp-desc">
-                            Produced fast-paced digital brand campaigns in Premiere Pro with generative AI ideation, precision sound mixing, and color grading.
-                        </div>
-                    </div>
-
-                    <!-- 2 -->
-                    <div class="exp-row">
-                        <div class="exp-period">04/2026 – Present</div>
-                        <div class="exp-role-company">
-                            <h3 class="exp-role">Editor & Motion Designer</h3>
-                            <span class="exp-company">Nayaab • Remote</span>
-                        </div>
-                        <div class="exp-desc">
-                            Directing post-production for startup branding campaigns, motion graphics in After Effects, and color grading pipelines in DaVinci Resolve.
-                        </div>
-                    </div>
-
-                    <!-- 3 -->
-                    <div class="exp-row">
-                        <div class="exp-period">07/2025 – 08/2026</div>
-                        <div class="exp-role-company">
-                            <h3 class="exp-role">Content Creator & Editor</h3>
-                            <span class="exp-company">SB Queens Int School • Srinagar</span>
-                        </div>
-                        <div class="exp-desc">
-                            Created documentary event coverage, social media reels, and healthcare awareness campaigns.
-                        </div>
-                    </div>
-
-                    <!-- 4 -->
-                    <div class="exp-row">
-                        <div class="exp-period">03/2025 – 06/2025</div>
-                        <div class="exp-role-company">
-                            <h3 class="exp-role">Content Creator & Editor</h3>
-                            <span class="exp-company">RP School Srinagar • Srinagar</span>
-                        </div>
-                        <div class="exp-desc">
-                            Edited educational announcements, curriculum highlights, and school community promos.
-                        </div>
-                    </div>
-
-                    <!-- 5 -->
-                    <div class="exp-row">
-                        <div class="exp-period">2024 – Present</div>
-                        <div class="exp-role-company">
-                            <h3 class="exp-role">Animation & Post Specialist</h3>
-                            <span class="exp-company">YouTube Channels • 500K+ Organic Views</span>
-                        </div>
-                        <div class="exp-desc">
-                            Produced retention-optimized educational videos with custom sound design, animations, and pacing frameworks.
-                        </div>
-                    </div>
-
-                    <!-- 6 -->
-                    <div class="exp-row">
-                        <div class="exp-period">08/2022 – 11/2022</div>
-                        <div class="exp-role-company">
-                            <h3 class="exp-role">Civil Drafting Intern</h3>
-                            <span class="exp-company">LALA Construction • Kashmir</span>
-                        </div>
-                        <div class="exp-desc">
-                            Civil alignment and terrain drafting in AutoCAD and Civil 3D, instilling rigorous attention to detail.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Minimal Contact Section -->
-        <section id="contact" class="section contact-section">
-            <div class="container contact-box">
-                <h2 class="contact-title">Let’s collaborate.</h2>
-                <p class="contact-sub">
-                    Available for commercial video editing, motion design, and color grading commissions.
-                </p>
-                <div class="contact-row">
-                    <a href="mailto:fatimaishrat39@gmail.com" class="email-link">fatimaishrat39@gmail.com</a>
-                    <button class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address">
-                        <span id="copyBtnText">Copy</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Clean Footer -->
-    <footer class="site-footer">
-        <div class="container footer-row">
-            <span>© 2026 Ishrat Fatima</span>
-            <span>Video Editor & Motion Designer</span>
-            <a href="#home" class="to-top-link">Top ↑</a>
-        </div>
-    </footer>
-
-    <!-- Minimal Video Modal -->
-    <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="Video Player">
-        <div class="modal-backdrop"></div>
-        <div class="modal-dialog">
-            <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
-            <div class="modal-video-wrap">
-                <video id="modalVideo" controls playsinline preload="auto"></video>
-            </div>
-            <div class="modal-details">
-                <div class="modal-info">
-                    <h3 id="modalTitle" class="modal-title">Project Title</h3>
-                    <p id="modalDesc" class="modal-desc">Project Description</p>
-                </div>
-                <div class="modal-specs">
-                    <div class="spec-row">
-                        <span class="spec-label">Role</span>
-                        <span class="spec-value" id="modalRole">Lead Editor</span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-label">Duration</span>
-                        <span class="spec-value" id="modalDuration">1:00</span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-label">Tools</span>
-                        <span class="spec-value" id="modalTools">Premiere Pro, After Effects</span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-label">Format</span>
-                        <span class="spec-value" id="modalSpec">1080p | 16:9</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <!-- type: service -->
+  <header class="nav">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <div class="wrap nav__bar">
+      <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ishrat Fatima</a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="#featured">Featured</a></div>
+        <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+        <div class="nav__item"><a class="nav__link" href="#about">Approach</a></div>
+        <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="#brief">Send a brief</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
+  </header>
 
-    <!-- Toast -->
-    <div id="toast" class="toast-popup" aria-live="polite"></div>
+  <main id="top">
+    <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text grid hero__grid">
+          <div class="hero__text span-5">
+            <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Available for projects · 500K+ YouTube
+              views</p>
+            <h1 id="hero-h">Video editor and<br>motion designer</h1>
+            <p class="hero__lead">Commercial cuts, kinetic typography and DaVinci Resolve grading for brands,
+              educational channels and schools since 2024.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#brief">Send a brief</a>
+              <a class="btn btn--secondary" href="nayaab-comeback.mp4" data-video="nayaab-comeback.mp4"
+                data-title="Nayaab Comeback Film"
+                data-desc="Brand relaunch film pairing kinetic English and Kannada typography, geometric transitions and 60fps pacing."
+                data-role="Editor &amp; Motion Designer" data-duration="1:00"
+                data-tools="After Effects, Premiere Pro, Illustrator" data-spec="1920x1080 | 60fps | 16:9">Watch launch
+                film</a>
+            </div>
+          </div>
+          <div class="hero__media span-6 start-7">
+            <picture>
+              <source media="(max-width: 639px)" srcset="assets/media/ishrat-portrait-450.jpg">
+              <img src="assets/media/ishrat-portrait.jpg"
+                alt="Studio portrait of Ishrat Fatima in a striped shirt against a dark backdrop" width="900"
+                height="1200" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script src="script.js?v=4.0"></script>
+    <section class="section" id="featured" aria-labelledby="featured-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="featured-h">Featured video releases</h2>
+          <p>Click either release to open the player with full controls, project notes and technical specs.</p>
+        </div>
+        <div class="grid">
+          <a class="tile span-6" href="nayaab-comeback.mp4" data-video="nayaab-comeback.mp4"
+            data-title="Nayaab Comeback Film"
+            data-desc="Brand relaunch film pairing kinetic English and Kannada typography, geometric transitions and 60fps pacing."
+            data-role="Editor &amp; Motion Designer" data-duration="1:00"
+            data-tools="After Effects, Premiere Pro, Illustrator" data-spec="1920x1080 | 60fps | 16:9">
+            <div class="tile__media">
+              <img src="assets/media/featured-nayaab-960.jpg"
+                srcset="assets/media/featured-nayaab-640.jpg 640w, assets/media/featured-nayaab-960.jpg 960w"
+                sizes="(max-width: 639px) 520px, 960px"
+                alt="Kinetic circles sequence from the Nayaab comeback motion film" width="960" height="600"
+                loading="lazy">
+              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 12 12">
+                  <path d="M2.5 1.5v9l8-4.5z" />
+                </svg>Play · 1:00</span>
+            </div>
+            <div class="tile__head">
+              <h3>Nayaab comeback launch video</h3><span class="tile__price">1:00</span>
+            </div>
+            <p class="tile__facts">1920x1080 · 60fps · 16:9</p>
+            <p>Brand relaunch cut built on geometric motion transitions and bilingual title cards.</p>
+          </a>
+
+          <a class="tile span-6" href="chayoos-personal-reel.mp4" data-video="chayoos-personal-reel.mp4"
+            data-title="Chaayos Personal Reel"
+            data-desc="Fifteen-second vertical cafe reel combining framed live-action shots, beat cuts and a line-art teapot outro."
+            data-role="Director &amp; Video Editor" data-duration="0:15" data-tools="Premiere Pro, After Effects"
+            data-spec="1080x1920 | 30fps | 9:16">
+            <div class="tile__media">
+              <img src="assets/media/featured-chayoos-960.jpg"
+                srcset="assets/media/featured-chayoos-640.jpg 640w, assets/media/featured-chayoos-960.jpg 960w"
+                sizes="(max-width: 639px) 520px, 960px"
+                alt="Cafe table group shot from the Chaayos vertical personal reel" width="960" height="600"
+                loading="lazy">
+              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 12 12">
+                  <path d="M2.5 1.5v9l8-4.5z" />
+                </svg>Play · 0:15</span>
+            </div>
+            <div class="tile__head">
+              <h3>Chaayos vertical video reel</h3><span class="tile__price">0:15</span>
+            </div>
+            <p class="tile__facts">1080x1920 · 30fps · 9:16</p>
+            <p>Framed cafe shots edited to rhythmic cuts with a line-art teapot outro.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-h">Recent video work</h2>
+          <p>Select any row to preview its frame, or click the row or preview window to play the cut.</p>
+        </div>
+        <div class="grid grid--top fill" data-peek>
+          <ul class="rows span-5">
+            <li data-peek-to="nmg">
+              <a class="work-row" href="0.mp4" data-video="0.mp4" data-title="Nayaab Motion Graphics"
+                data-desc="Brand animation package integrating masked letter sequences, UI cards and kinetic typography."
+                data-role="Motion Designer &amp; Editor" data-duration="0:24"
+                data-tools="After Effects, Illustrator, Premiere Pro" data-spec="1920x1080 | 30fps | 16:9">
+                <span class="rows__name">Nayaab Motion Graphics</span>
+                <span class="rows__value">0:24</span>
+                <p>Masked typography, UI overlays · 16:9</p>
+              </a>
+            </li>
+            <li data-peek-to="npi">
+              <a class="work-row" href="1.mp4" data-video="1.mp4" data-title="Nayaab Product Intro"
+                data-desc="Vertical commercial launch piece introducing the team and product with voiceover mixing and title cards."
+                data-role="Lead Editor &amp; Graphics" data-duration="0:45"
+                data-tools="Premiere Pro, After Effects, Audition" data-spec="1080x1920 | 30fps | 9:16">
+                <span class="rows__name">Nayaab Product Intro</span>
+                <span class="rows__value">0:45</span>
+                <p>Commercial launch cut, voiceover mix · 9:16</p>
+              </a>
+            </li>
+            <li data-peek-to="goa">
+              <a class="work-row" href="2.mp4" data-video="2.mp4" data-title="Nayaab Goa Outing"
+                data-desc="Ten-second team trip montage built on upbeat beat cuts and a warm coastal DaVinci Resolve color grade."
+                data-role="Colorist &amp; Editor" data-duration="0:10" data-tools="DaVinci Resolve, Premiere Pro"
+                data-spec="1080x1920 | 30fps | 9:16">
+                <span class="rows__name">Nayaab Goa Outing</span>
+                <span class="rows__value">0:10</span>
+                <p>Travel montage, DaVinci color grade · 9:16</p>
+              </a>
+            </li>
+            <li data-peek-to="dental">
+              <a class="work-row" href="3.mp4" data-video="3.mp4" data-title="SB Queens Dental Checkup"
+                data-desc="Documentary coverage of the student dental awareness camp at SB Queens International School."
+                data-role="Documentary Editor" data-duration="0:48" data-tools="Premiere Pro, After Effects, Photoshop"
+                data-spec="1080x1920 | 30fps | 9:16">
+                <span class="rows__name">SB Queens Dental Checkup</span>
+                <span class="rows__value">0:48</span>
+                <p>Documentary event edit, Srinagar · 9:16</p>
+              </a>
+            </li>
+            <li data-peek-to="highlights">
+              <a class="work-row" href="4.mp4" data-video="4.mp4" data-title="SB Queens School Highlights"
+                data-desc="Fast-paced school reel highlighting classroom milestones, student energy and visual text callouts."
+                data-role="Promo Editor" data-duration="0:15" data-tools="Premiere Pro, After Effects, Audition"
+                data-spec="1080x1918 | 30fps | 9:16">
+                <span class="rows__name">SB Queens School Highlights</span>
+                <span class="rows__value">0:15</span>
+                <p>Campus event reel, text callouts · 9:16</p>
+              </a>
+            </li>
+            <li data-peek-to="classroom">
+              <a class="work-row" href="5.mp4" data-video="5.mp4" data-title="SB Queens Classroom Promo"
+                data-desc="Early-childhood classroom promo featuring close-up framing, bright grading and activity cutaways."
+                data-role="Content Creator &amp; Editor" data-duration="0:27"
+                data-tools="Premiere Pro, Illustrator, Photoshop" data-spec="1080x1920 | 30fps | 9:16">
+                <span class="rows__name">SB Queens Classroom Promo</span>
+                <span class="rows__value">0:27</span>
+                <p>Classroom close-ups, bright grade · 9:16</p>
+              </a>
+            </li>
+          </ul>
+          <a id="workStage" class="frame frame--photo frame--fill frame-trigger span-6 start-7" href="0.mp4"
+            data-video="0.mp4" data-title="Nayaab Motion Graphics"
+            data-desc="Brand animation package integrating masked letter sequences, UI cards and kinetic typography."
+            data-role="Motion Designer &amp; Editor" data-duration="0:24"
+            data-tools="After Effects, Illustrator, Premiere Pro" data-spec="1920x1080 | 30fps | 16:9"
+            aria-label="Play Nayaab Motion Graphics">
+            <img class="frame__img" data-peek-for="nmg" src="assets/media/peek-0.jpg"
+              srcset="assets/media/peek-0-640.jpg 640w, assets/media/peek-0.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Masked Nayaab typography frame from motion graphics reel"
+              width="960" height="720" loading="lazy">
+            <img class="frame__img" data-peek-for="npi" src="assets/media/peek-1.jpg"
+              srcset="assets/media/peek-1-640.jpg 640w, assets/media/peek-1.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Founder presenting outdoors in Nayaab product introduction"
+              width="960" height="720" loading="lazy" hidden>
+            <img class="frame__img" data-peek-for="goa" src="assets/media/peek-2.jpg"
+              srcset="assets/media/peek-2-640.jpg 640w, assets/media/peek-2.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Nayaab team playing acoustic guitar on Goa trip" width="960"
+              height="720" loading="lazy" hidden>
+            <img class="frame__img" data-peek-for="dental" src="assets/media/peek-3.jpg"
+              srcset="assets/media/peek-3-640.jpg 640w, assets/media/peek-3.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Hand-lettered Dental Checkup sign from SB Queens documentary"
+              width="960" height="720" loading="lazy" hidden>
+            <img class="frame__img" data-peek-for="highlights" src="assets/media/peek-4.jpg"
+              srcset="assets/media/peek-4-640.jpg 640w, assets/media/peek-4.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Brass desk clocks in SB Queens school highlights edit"
+              width="960" height="720" loading="lazy" hidden>
+            <img class="frame__img" data-peek-for="classroom" src="assets/media/peek-5.jpg"
+              srcset="assets/media/peek-5-640.jpg 640w, assets/media/peek-5.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Students watering potted plants in SB Queens classroom promo"
+              width="960" height="720" loading="lazy" hidden>
+            <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 12 12">
+                <path d="M2.5 1.5v9l8-4.5z" />
+              </svg><span id="workStageLabel">Nayaab Motion Graphics · 0:24</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap grid grid--top fill">
+        <div class="span-5 split-col">
+          <div class="section-head">
+            <h2 id="about-h">Editing approach and workflow</h2>
+            <p>Full post-production pipeline from raw assembly to motion graphics, DaVinci Resolve grade and stem mix.
+            </p>
+          </div>
+          <ul class="rows cap-rows">
+            <li>
+              <span class="rows__name">Commercial assembly</span>
+              <span class="rows__value">16:9 / 9:16</span>
+              <p>Launch films, founder stories and retention edits in Premiere Pro.</p>
+            </li>
+            <li>
+              <span class="rows__name">Kinetic motion design</span>
+              <span class="rows__value">30 / 60 fps</span>
+              <p>Masked typography, UI overlays and brand animations in After Effects.</p>
+            </li>
+            <li>
+              <span class="rows__name">Color and sound mix</span>
+              <span class="rows__value">Rec.709</span>
+              <p>Scene-matched grading in DaVinci Resolve paired with Audition stems.</p>
+            </li>
+          </ul>
+          <div class="split-col__end stack-4">
+            <div class="ic-chip-row">
+              <span class="ic-chip"><img class="ic ic-20" src="assets/icons/premiere.svg" alt="Premiere Pro" width="20"
+                  height="20" loading="lazy">Premiere Pro</span>
+              <span class="ic-chip"><img class="ic ic-20" src="assets/icons/after-effects.svg" alt="After Effects"
+                  width="20" height="20" loading="lazy">After Effects</span>
+              <span class="ic-chip"><img class="ic ic-20" src="assets/icons/photoshop.svg" alt="Photoshop" width="20"
+                  height="20" loading="lazy">Photoshop</span>
+              <span class="ic-chip"><img class="ic ic-20" src="assets/icons/illustrator.svg" alt="Illustrator"
+                  width="20" height="20" loading="lazy">Illustrator</span>
+              <span class="ic-chip"><img class="ic ic-20" src="assets/icons/blender.svg" alt="Blender" width="20"
+                  height="17" loading="lazy">Blender</span>
+              <span class="ic-chip"><img class="ic ic-20 ic-land" src="assets/icons/youtube.svg" alt="YouTube"
+                  width="20" height="14" loading="lazy">YouTube</span>
+            </div>
+            <div><a class="link" href="#experience">Review video experience</a></div>
+          </div>
+        </div>
+        <figure class="develop span-6 start-7" data-moment="picture-develops">
+          <a class="frame-trigger" href="2.mp4" data-video="2.mp4" data-title="Nayaab Goa Outing · Color Grade"
+            data-desc="Ten-second coastal montage graded in DaVinci Resolve Studio for warm skin tones and uniform daylight contrast."
+            data-role="Colorist &amp; Editor" data-duration="0:10" data-tools="DaVinci Resolve, Premiere Pro"
+            data-spec="1080x1920 | 30fps | Rec.709" aria-label="Play DaVinci Resolve color grade sample">
+            <img src="assets/media/service-color.jpg"
+              srcset="assets/media/service-color-640.jpg 640w, assets/media/service-color.jpg 960w"
+              sizes="(max-width: 639px) 520px, 960px" alt="Warm coastal color grade calibrated in DaVinci Resolve"
+              width="960" height="720" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 12 12">
+                <path d="M2.5 1.5v9l8-4.5z" />
+              </svg>Play color grade · 0:10</span>
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-h">
+      <div class="wrap grid grid--top fill">
+        <div class="span-6">
+          <div class="section-head">
+            <h2 id="experience-h">Video editing experience</h2>
+            <p>Roles across brand post-production, YouTube channels and Srinagar schools.</p>
+          </div>
+          <ul class="rows">
+            <li>
+              <span class="rows__name">Video Editor · Maven Labs</span>
+              <span class="rows__value">09/2026–Now</span>
+              <p>Full-time on-site video production, Bangalore.</p>
+            </li>
+            <li>
+              <span class="rows__name">Video Editor · Zarvonis</span>
+              <span class="rows__value">08–09/2026</span>
+              <p>Brand campaigns and AI ideation, Bangalore.</p>
+            </li>
+            <li>
+              <span class="rows__name">Editor · Nayaab</span>
+              <span class="rows__value">04/2026–Now</span>
+              <p>Startup launch films and motion design (Remote).</p>
+            </li>
+            <li>
+              <span class="rows__name">Video Creator · SB Queens</span>
+              <span class="rows__value">07/25–08/26</span>
+              <p>Documentary events and reels, Srinagar.</p>
+            </li>
+            <li>
+              <span class="rows__name">Video Creator · RP School</span>
+              <span class="rows__value">03–06/2025</span>
+              <p>Curriculum promo edits, Srinagar.</p>
+            </li>
+            <li>
+              <span class="rows__name">Motion Specialist · YouTube</span>
+              <span class="rows__value">2024–Now</span>
+              <p>Educational series totaling 500K+ organic views.</p>
+            </li>
+            <li>
+              <span class="rows__name">Drafting Intern · LALA</span>
+              <span class="rows__value">08–11/2022</span>
+              <p>AutoCAD and Civil 3D alignment, Kashmir.</p>
+            </li>
+          </ul>
+        </div>
+        <a class="frame frame--photo exp-frame frame-trigger span-6 start-7" href="5.mp4" data-video="5.mp4"
+          data-title="SB Queens Classroom Promo"
+          data-desc="Early-childhood classroom promo featuring close-up framing, bright grading and activity cutaways."
+          data-role="Content Creator &amp; Editor" data-duration="0:27"
+          data-tools="Premiere Pro, Illustrator, Photoshop" data-spec="1080x1920 | 30fps | 9:16"
+          aria-label="Play SB Queens Classroom Promo">
+          <img class="frame__img" src="assets/media/exp-studio.jpg"
+            srcset="assets/media/exp-studio-640.jpg 640w, assets/media/exp-studio.jpg 960w"
+            sizes="(max-width: 639px) 520px, 960px" alt="Classroom scene from SB Queens educational promo video"
+            width="960" height="720" loading="lazy">
+          <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 12 12">
+              <path d="M2.5 1.5v9l8-4.5z" />
+            </svg>Play classroom promo · 0:27</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="brief" aria-labelledby="brief-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 stack-4">
+          <div class="section-head">
+            <h2 id="brief-h">Send a video brief</h2>
+            <p>Share a footage link and format; replies arrive within one working day.</p>
+          </div>
+          <div class="brief-direct">
+            <a class="link" href="mailto:fatimaishrat39@gmail.com">fatimaishrat39@gmail.com</a>
+            <button type="button" class="btn btn--secondary btn--sm" id="copyEmailBtn">Copy email</button>
+            <span class="t-small muted" id="copyStatus" role="status" aria-live="polite"></span>
+          </div>
+          <div class="brief-card">
+            <form class="form" action="mailto:fatimaishrat39@gmail.com" method="post" enctype="text/plain"
+              data-endpoint="" data-sent="Your project brief is in. I reply within one working day." novalidate>
+              <div class="field field--row">
+                <label for="f-name">Name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="field__error" id="f-name-err" hidden>Write your name so I know who to reply to.</p>
+              </div>
+              <div class="field field--row">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required
+                  aria-describedby="f-email-err">
+                <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@company.com.
+                </p>
+              </div>
+              <div class="field field--full">
+                <label for="f-format">Format and deadline</label>
+                <input id="f-format" name="format" type="text" autocomplete="off" required
+                  aria-describedby="f-format-err">
+                <p class="field__error" id="f-format-err" hidden>Write the video format or deadline you need.</p>
+              </div>
+              <div class="field field--full">
+                <label for="f-notes">Footage link and notes</label>
+                <textarea id="f-notes" name="notes" rows="1" required aria-describedby="f-notes-err"></textarea>
+                <p class="field__error" id="f-notes-err" hidden>Add a short note on the footage or edit scope.</p>
+              </div>
+              <div class="btn-row field--full">
+                <button class="btn btn--primary" type="submit">Send a brief</button>
+              </div>
+              <p class="form__status field--full" role="status" data-form-status></p>
+            </form>
+          </div>
+        </div>
+        <a class="frame frame--photo brief-frame frame-trigger span-6 start-7" href="3.mp4" data-video="3.mp4"
+          data-title="SB Queens Dental Checkup"
+          data-desc="Documentary coverage of the student dental awareness camp at SB Queens International School."
+          data-role="Documentary Editor" data-duration="0:48" data-tools="Premiere Pro, After Effects, Photoshop"
+          data-spec="1080x1920 | 30fps | 9:16" aria-label="Play SB Queens Dental Checkup documentary">
+          <img class="frame__img" src="assets/media/brief-still.jpg"
+            srcset="assets/media/brief-still-640.jpg 640w, assets/media/brief-still.jpg 900w"
+            sizes="(max-width: 639px) 520px, 900px"
+            alt="Dental checkup documentary frame filmed and edited for SB Queens" width="900" height="675"
+            loading="lazy">
+          <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 12 12">
+              <path d="M2.5 1.5v9l8-4.5z" />
+            </svg>Play documentary · 0:48</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">Send a video brief</h2>
+          <p>Commercial cuts, motion graphics and DaVinci grades.</p>
+        </div>
+        <a class="btn btn--primary btn--xl" href="#brief">Send a brief</a>
+      </div>
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="footer__mark" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Ishrat
+              Fatima</a>
+            <p class="footer__lede">Video editor and motion designer for commercial campaigns, YouTube and schools.</p>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Work</h3>
+            <ul>
+              <li><a href="#featured">Featured films</a></li>
+              <li><a href="#work">Recent work</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Practice</h3>
+            <ul>
+              <li><a href="#about">Approach</a></li>
+              <li><a href="#experience">Experience</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Formats</h3>
+            <ul>
+              <li>16:9 launch films</li>
+              <li>9:16 social reels</li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="mailto:fatimaishrat39@gmail.com">Email Ishrat</a></li>
+              <li>Remote &amp; on-site</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <span>&copy; 2026 Ishrat Fatima · Product names and logos are trademarks of their owners</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="reelDialog" class="reel-dialog" aria-labelledby="reelTitle">
+    <div class="reel-dialog__bar">
+      <h3 id="reelTitle" class="t-card">Video title</h3>
+      <button type="button" class="reel-dialog__close" id="reelClose" aria-label="Close video player">&times;</button>
+    </div>
+    <div class="reel-dialog__stage">
+      <video id="reelVideo" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="reel-dialog__meta">
+      <p id="reelDesc" class="t-body"></p>
+      <dl class="reel-dialog__specs">
+        <div>
+          <dt>Role</dt>
+          <dd id="reelRole"></dd>
+        </div>
+        <div>
+          <dt>Duration</dt>
+          <dd id="reelDuration"></dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd id="reelTools"></dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd id="reelSpec"></dd>
+        </div>
+      </dl>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/layout/layout.js"></script>
+  <script defer src="script.js"></script>
 </body>
+
 </html>
