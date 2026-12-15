@@ -1,231 +1,371 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const isFileProtocol = window.location.protocol === 'file:';
-
-  // Ensure hero text and reveal sections render immediately over file:// where ES modules are CORS-blocked
-  if (isFileProtocol) {
-    document.documentElement.classList.add('m-enter-done', 'mo-safe');
-  }
-
-  const dialog = document.getElementById('reelDialog');
-  const video = document.getElementById('reelVideo');
-  const closeBtn = document.getElementById('reelClose');
-  const titleEl = document.getElementById('reelTitle');
-  const descEl = document.getElementById('reelDesc');
-  const roleEl = document.getElementById('reelRole');
-  const durEl = document.getElementById('reelDuration');
-  const toolsEl = document.getElementById('reelTools');
-  const specEl = document.getElementById('reelSpec');
-
-  function openReel(el) {
-    if (!dialog || typeof dialog.showModal !== 'function' || !el || !el.dataset.video) return false;
-    if (titleEl) titleEl.textContent = el.dataset.title || '';
-    if (descEl) descEl.textContent = el.dataset.desc || '';
-    if (roleEl) roleEl.textContent = el.dataset.role || '';
-    if (durEl) durEl.textContent = el.dataset.duration || '';
-    if (toolsEl) toolsEl.textContent = el.dataset.tools || '';
-    if (specEl) specEl.textContent = el.dataset.spec || '';
-    if (video) {
-      video.src = el.dataset.video;
-      dialog.showModal();
-      video.play().catch(() => {});
+(() => {
+  const REELS = [
+    {
+      src: 'nayaab-viceland.mp4',
+      title: 'Nayaab — Viceland Montage',
+      credit: 'Edit · Motion · 1:06'
+    },
+    {
+      src: 'bayaan-ad.mp4',
+      title: 'Bayaan — Seedhe Maut Ad',
+      credit: 'Edit · Motion · Sound · 0:35'
+    },
+    {
+      src: 'joona-launch.mp4',
+      title: 'Joona Product Launch',
+      credit: 'Edit · Motion · 1:00'
+    },
+    {
+      src: 'aluva-ad.mp4',
+      title: 'Aluva Explainer Film',
+      credit: 'Edit · Captions · Motion · 2:02'
+    },
+    {
+      src: 'nayaab-comeback.mp4',
+      title: 'Nayaab Comeback Film',
+      credit: 'Edit · Motion · 1:00'
+    },
+    {
+      src: '0.mp4',
+      title: 'Nayaab Motion Graphics',
+      credit: 'Motion · Typography · 0:24'
+    },
+    {
+      src: 'chayoos-personal-reel.mp4',
+      title: 'Chaayos Personal Reel',
+      credit: 'Direct · Edit · 0:15'
     }
-    return true;
+  ];
+
+  const stage = document.getElementById('stage');
+  const video = document.getElementById('stageVideo');
+  const feedbackEl = document.getElementById('stageFeedback');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const upNextBtn = document.getElementById('upNextBtn');
+  const upNextTitleEl = document.getElementById('upNextTitle');
+  const muteBtn = document.getElementById('muteBtn');
+  const muteLabel = document.getElementById('muteLabel');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const scrubber = document.getElementById('scrubber');
+  const scrubberFill = document.getElementById('scrubberFill');
+  const reelIndexEl = document.getElementById('reelIndex');
+  const reelTitleEl = document.getElementById('reelTitle');
+  const reelCreditEl = document.getElementById('reelCredit');
+  const reelDotsEl = document.getElementById('reelDots');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const editsSection = document.getElementById('edits');
+
+  if (!stage || !video) return;
+
+  let currentIndex = 0;
+  let userPaused = false;
+  let isMuted = true;
+  let hasUnmutedOnce = false;
+  let feedbackTimer = null;
+  let preloader = null;
+
+  const ICONS = {
+    pause: '<svg width="22" height="22" viewBox="0 0 20 20" fill="none"><rect x="5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="11.5" y="4" width="3.5" height="12" rx="1" fill="currentColor"/></svg>',
+    play: '<svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M6.5 4.5l10 5.5-10 5.5V4.5z" fill="currentColor"/></svg>',
+    soundOn: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+  };
+
+  // Build interactive track dots
+  const dotButtons = REELS.map((reel, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'reel-dot';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-label', `${idx + 1}. ${reel.title}`);
+    btn.setAttribute('title', reel.title);
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      if (idx === currentIndex) return;
+      goTo(idx);
+    });
+    reelDotsEl.appendChild(btn);
+    return btn;
+  });
+
+  function formatIndex(idx) {
+    const num = String(idx + 1).padStart(2, '0');
+    const total = String(REELS.length).padStart(2, '0');
+    return `${num} / ${total}`;
   }
 
-  function closeReel() {
-    if (!dialog) return;
-    if (video) {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
+  function updateMuteUI() {
+    video.muted = isMuted;
+    muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+    if (isMuted) {
+      muteLabel.textContent = hasUnmutedOnce ? 'Sound off' : 'Tap for sound';
+    } else {
+      muteLabel.textContent = 'Sound on';
     }
-    if (dialog.open) dialog.close();
   }
 
-  // Sync the right-hand preview stage (#workStage) and (over file://) the [data-peek-for] frame
-  const workRoot = document.querySelector('#work [data-peek]');
-  const workRows = workRoot ? [...workRoot.querySelectorAll('[data-peek-to]')] : [];
-  const workPics = workRoot ? [...workRoot.querySelectorAll('[data-peek-for]')] : [];
-  const workStage = document.getElementById('workStage');
-  const workStageLabel = document.getElementById('workStageLabel');
-
-  function rowDataSource(row) {
-    if (!row) return null;
-    return row.matches('[data-video]') ? row : (row.querySelector('[data-video]') || row);
+  function updatePlayPauseUI() {
+    const paused = video.paused;
+    playPauseBtn.classList.toggle('is-paused', paused);
+    playPauseBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
   }
 
-  function syncPeekVisuals(row) {
-    if (!row || !workPics.length) return;
-    const key = row.dataset.peekTo;
-    const target = workPics.find(pic => pic.dataset.peekFor === key);
-    if (!target) return;
-    const wide = window.matchMedia('(min-width: 1024px)').matches;
-    workRows.forEach(item => item.classList.toggle('is-on', wide && item === row));
-    workPics.forEach(pic => { pic.hidden = pic !== target; });
+  function showFeedback(type) {
+    if (!feedbackEl || !ICONS[type]) return;
+    feedbackEl.innerHTML = ICONS[type];
+    feedbackEl.classList.add('is-visible');
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      feedbackEl.classList.remove('is-visible');
+    }, 520);
   }
 
-  function syncStage(row) {
-    const srcEl = rowDataSource(row);
-    if (!srcEl || !workStage) return;
-    const keys = ['video', 'title', 'desc', 'role', 'duration', 'tools', 'spec'];
-    for (const key of keys) {
-      if (srcEl.dataset[key] !== undefined) workStage.dataset[key] = srcEl.dataset[key];
+  function preloadNext(idx) {
+    const nextIdx = (idx + 1) % REELS.length;
+    const nextSrc = REELS[nextIdx].src;
+    if (!preloader) {
+      preloader = document.createElement('video');
+      preloader.preload = 'metadata';
+      preloader.muted = true;
     }
-    if (srcEl.dataset.video) workStage.setAttribute('href', srcEl.dataset.video);
-    workStage.setAttribute('aria-label', `Play ${srcEl.dataset.title || 'video'}`);
-    if (workStageLabel) {
-      workStageLabel.textContent = `${srcEl.dataset.title || 'Watch cut'} · ${srcEl.dataset.duration || ''}`.replace(/ · $/, '');
+    if (preloader.getAttribute('src') !== nextSrc) {
+      preloader.setAttribute('src', nextSrc);
+      preloader.load();
     }
   }
 
-  if (workRows.length) {
-    if (isFileProtocol) {
-      workPics.forEach(pic => { if (pic.loading === 'lazy') pic.loading = 'eager'; });
-      syncPeekVisuals(workRows[0]);
-    } else if (window.innerWidth >= 1024) {
-      workRows[0].classList.add('is-on');
-    }
-    syncStage(workRows[0]);
-    workRows.forEach(row => {
-      row.addEventListener('pointerenter', () => {
-        if (isFileProtocol) syncPeekVisuals(row);
-        syncStage(row);
-      });
-      row.addEventListener('focusin', () => {
-        if (isFileProtocol) syncPeekVisuals(row);
-        syncStage(row);
-      });
+  function updateMeta(idx) {
+    const reel = REELS[idx];
+    const nextReel = REELS[(idx + 1) % REELS.length];
+    const prevReel = REELS[(idx - 1 + REELS.length) % REELS.length];
+
+    reelIndexEl.textContent = formatIndex(idx);
+    reelTitleEl.textContent = reel.title;
+    reelCreditEl.textContent = reel.credit;
+
+    nextBtn.setAttribute('data-tooltip', `Next · ${nextReel.title}`);
+    nextBtn.setAttribute('aria-label', `Next edit: ${nextReel.title}`);
+    prevBtn.setAttribute('title', `Previous: ${prevReel.title}`);
+
+    if (upNextTitleEl) upNextTitleEl.textContent = nextReel.title;
+    if (upNextBtn) upNextBtn.setAttribute('aria-label', `Play next edit: ${nextReel.title}`);
+
+    dotButtons.forEach((dot, i) => {
+      dot.setAttribute('aria-selected', i === idx ? 'true' : 'false');
     });
   }
 
-  // Every trigger with data-video opens the modal player cleanly
-  document.querySelectorAll('[data-video]').forEach(el => {
-    el.addEventListener('click', e => {
-      const parentRow = el.closest('#work [data-peek-to]');
-      if (parentRow) {
-        if (isFileProtocol) syncPeekVisuals(parentRow);
-        syncStage(parentRow);
-      }
-      if (openReel(el)) e.preventDefault();
-    });
-    if (el.tagName === 'LI') {
-      el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          if (openReel(el)) e.preventDefault();
+  function playCurrent() {
+    video.muted = isMuted;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        if (!video.muted) {
+          isMuted = true;
+          updateMuteUI();
+          video.play().catch(() => {});
         }
       });
+    }
+  }
+
+  function goTo(targetIdx) {
+    const nextIdx = (targetIdx + REELS.length) % REELS.length;
+    currentIndex = nextIdx;
+    userPaused = false;
+
+    stage.classList.add('is-switching', 'is-loading');
+
+    updateMeta(nextIdx);
+    scrubberFill.style.width = '0%';
+    scrubber.setAttribute('aria-valuenow', '0');
+
+    video.pause();
+    video.setAttribute('src', REELS[nextIdx].src);
+    video.load();
+    playCurrent();
+    preloadNext(nextIdx);
+  }
+
+  function togglePlayPause() {
+    if (video.paused) {
+      userPaused = false;
+      playCurrent();
+      showFeedback('play');
+    } else {
+      userPaused = true;
+      video.pause();
+      showFeedback('pause');
+    }
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    if (!isMuted) hasUnmutedOnce = true;
+    updateMuteUI();
+    if (video.paused && !userPaused) {
+      playCurrent();
+    }
+  }
+
+  // First click on a muted video unmutes; subsequent clicks toggle play/pause
+  function handleStageClick() {
+    if (isMuted && !video.paused) {
+      isMuted = false;
+      hasUnmutedOnce = true;
+      updateMuteUI();
+      showFeedback('soundOn');
+      return;
+    }
+    togglePlayPause();
+  }
+
+  // Controls
+  nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+  prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+  if (upNextBtn) upNextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+  muteBtn.addEventListener('click', toggleMute);
+  playPauseBtn.addEventListener('click', togglePlayPause);
+  video.addEventListener('click', handleStageClick);
+
+  // Experience -> Proof cross-links
+  document.querySelectorAll('[data-jump-reel]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-jump-reel'));
+      if (!Number.isNaN(idx)) {
+        if (idx !== currentIndex) goTo(idx);
+        else {
+          userPaused = false;
+          playCurrent();
+        }
+      }
+      if (editsSection) editsSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Video state listeners
+  video.addEventListener('waiting', () => stage.classList.add('is-loading'));
+  video.addEventListener('playing', () => {
+    stage.classList.remove('is-loading', 'is-switching');
+    updatePlayPauseUI();
+  });
+  video.addEventListener('canplay', () => stage.classList.remove('is-loading', 'is-switching'));
+  video.addEventListener('loadeddata', () => stage.classList.remove('is-switching'));
+  video.addEventListener('pause', updatePlayPauseUI);
+  video.addEventListener('play', updatePlayPauseUI);
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration || Number.isNaN(video.duration)) return;
+    const pct = Math.min(100, (video.currentTime / video.duration) * 100);
+    scrubberFill.style.width = `${pct}%`;
+    scrubber.setAttribute('aria-valuenow', String(Math.round(pct)));
+  });
+
+  // Scrubber seeking
+  function seekAtClientX(clientX) {
+    if (!video.duration || Number.isNaN(video.duration)) return;
+    const rect = scrubber.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    video.currentTime = ratio * video.duration;
+  }
+
+  let isScrubbing = false;
+  scrubber.addEventListener('pointerdown', (e) => {
+    isScrubbing = true;
+    scrubber.setPointerCapture(e.pointerId);
+    seekAtClientX(e.clientX);
+  });
+  scrubber.addEventListener('pointermove', (e) => {
+    if (isScrubbing) seekAtClientX(e.clientX);
+  });
+  scrubber.addEventListener('pointerup', () => {
+    isScrubbing = false;
+  });
+  scrubber.addEventListener('keydown', (e) => {
+    if (!video.duration) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      video.currentTime = Math.min(video.duration, video.currentTime + 3);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      video.currentTime = Math.max(0, video.currentTime - 3);
     }
   });
 
-  // Mobile nav drawer and brief form fallback when running directly via file://
-  if (isFileProtocol) {
-    const nav = document.querySelector('.nav');
-    const toggle = nav?.querySelector('.nav__toggle');
-    if (nav && toggle) {
-      const setOpen = open => {
-        nav.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        document.documentElement.classList.toggle('nav-locked', open);
-      };
-      toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-      nav.addEventListener('click', e => {
-        if (nav.classList.contains('is-open') && e.target.closest('a[href]')) setOpen(false);
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
-      });
-    }
+  // Touch swipe left/right on the stage
+  let touchStartX = 0;
+  let touchStartY = 0;
+  stage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
 
-    const form = document.querySelector('#brief form');
-    if (form) {
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        const fields = [...form.querySelectorAll('input[required], textarea[required]')];
-        let firstInvalid = null;
-        fields.forEach(input => {
-          const valid = input.checkValidity() && input.value.trim().length > 0;
-          const errId = input.getAttribute('aria-describedby');
-          const errEl = errId ? document.getElementById(errId) : null;
-          input.setAttribute('aria-invalid', valid ? 'false' : 'true');
-          if (errEl) errEl.hidden = valid;
-          if (!valid && !firstInvalid) firstInvalid = input;
-        });
-        const status = form.querySelector('[data-form-status]');
-        if (firstInvalid) {
-          firstInvalid.focus();
-          if (status) status.textContent = '';
-          return;
+  stage.addEventListener('touchend', (e) => {
+    if (e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) goTo(currentIndex + 1);
+      else goTo(currentIndex - 1);
+    }
+  }, { passive: true });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement === scrubber) return;
+
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goTo(currentIndex + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(currentIndex - 1);
+    } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
+      e.preventDefault();
+      togglePlayPause();
+    } else if (e.key.toLowerCase() === 'm') {
+      toggleMute();
+    }
+  });
+
+  // Auto-pause when scrolled down to About, auto-resume when back on Edits
+  if ('IntersectionObserver' in window && editsSection) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.intersectionRatio < 0.25) {
+          if (!video.paused) video.pause();
+        } else if (!userPaused && video.paused) {
+          playCurrent();
         }
-        if (status) status.textContent = form.dataset.sent || 'Your project brief is in. I reply within one working day.';
-        form.reset();
-      });
-    }
+      },
+      { threshold: [0, 0.25, 0.6] }
+    );
+    observer.observe(editsSection);
   }
 
-  if (closeBtn) closeBtn.addEventListener('click', closeReel);
-  if (dialog) {
-    dialog.addEventListener('click', e => {
-      if (e.target === dialog) closeReel();
-    });
-    dialog.addEventListener('close', () => {
-      if (video) {
-        video.pause();
-        video.removeAttribute('src');
-      }
-    });
-  }
-
-  // Copy email control
-  const copyBtn = document.getElementById('copyEmailBtn');
-  const copyStatus = document.getElementById('copyStatus');
-  const email = 'fatimaishrat39@gmail.com';
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
+  // Copy email button
+  if (copyEmailBtn) {
+    const email = 'fatimaishrat39@gmail.com';
+    copyEmailBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(email);
-        copyBtn.textContent = 'Copied';
-        if (copyStatus) copyStatus.textContent = 'Copied fatimaishrat39@gmail.com';
+        copyEmailBtn.textContent = 'Copied';
       } catch {
-        if (copyStatus) copyStatus.textContent = email;
+        copyEmailBtn.textContent = 'Email copied';
       }
       setTimeout(() => {
-        copyBtn.textContent = 'Copy email';
-      }, 2000);
+        copyEmailBtn.textContent = 'Copy';
+      }, 1800);
     });
   }
 
-  // Mark active section link in the navigation bar as the visitor scrolls
-  const navLinks = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
-  const trackedSections = navLinks
-    .map(link => {
-      const id = link.getAttribute('href').slice(1);
-      const sec = document.getElementById(id);
-      return sec ? { id, sec, link } : null;
-    })
-    .filter(Boolean);
-
-  function updateCurrentNav() {
-    if (!trackedSections.length) return;
-    const probe = window.scrollY + window.innerHeight * 0.35;
-    let active = null;
-    for (const item of trackedSections) {
-      if (item.sec.offsetTop <= probe && item.sec.offsetTop + item.sec.offsetHeight > window.scrollY + 80) {
-        active = item;
-      }
-    }
-    if (!active && window.scrollY > trackedSections[0].sec.offsetTop * 0.5) {
-      active = trackedSections.findLast(item => item.sec.offsetTop <= probe) || null;
-    }
-    for (const item of trackedSections) {
-      if (active && item.link === active.link) {
-        item.link.setAttribute('aria-current', 'page');
-      } else {
-        item.link.removeAttribute('aria-current');
-      }
-    }
-  }
-
-  window.addEventListener('scroll', updateCurrentNav, { passive: true });
-  window.addEventListener('resize', updateCurrentNav, { passive: true });
-  updateCurrentNav();
-});
+  // Initialize first edit immediately
+  updateMeta(0);
+  updateMuteUI();
+  playCurrent();
+  preloadNext(0);
+})();
