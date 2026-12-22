@@ -6,19 +6,9 @@
       credit: 'Edit · Motion · 1:06'
     },
     {
-      src: 'jmancurly-backrooms.mp4',
-      title: 'JmanCurly — Backrooms Intro',
-      credit: 'Edit · Motion · Sound · 1:00'
-    },
-    {
       src: 'bayaan-ad.mp4',
       title: 'Bayaan — Seedhe Maut Ad',
       credit: 'Edit · Motion · Sound · 0:35'
-    },
-    {
-      src: 'instasupply-ad.mp4',
-      title: 'InstaSupply — Contractor Ad',
-      credit: 'Edit · Typography · Motion · 0:31'
     },
     {
       src: 'joona-launch.mp4',
@@ -26,9 +16,9 @@
       credit: 'Edit · Motion · 1:00'
     },
     {
-      src: '0.mp4',
-      title: 'Nayaab Motion Graphics',
-      credit: 'Motion · Typography · 0:24'
+      src: 'aluva-ad.mp4',
+      title: 'Aluva Explainer Film',
+      credit: 'Edit · Captions · Motion · 2:02'
     },
     {
       src: 'nayaab-comeback.mp4',
@@ -36,9 +26,9 @@
       credit: 'Edit · Motion · 1:00'
     },
     {
-      src: 'aluva-ad.mp4',
-      title: 'Aluva Explainer Film',
-      credit: 'Edit · Captions · Motion · 2:02'
+      src: '0.mp4',
+      title: 'Nayaab Motion Graphics',
+      credit: 'Motion · Typography · 0:24'
     },
     {
       src: 'chayoos-personal-reel.mp4',
