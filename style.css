@@ -880,7 +880,11 @@ a:focus-visible,
   }
 
   .topbar__nav {
-    gap: 18px;
+    gap: 14px;
+  }
+
+  .topbar__link {
+    font-size: 13px;
   }
 
   .stage {

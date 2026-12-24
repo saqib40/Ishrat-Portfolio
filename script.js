@@ -1,46 +1,55 @@
 (() => {
   const REELS = [
     {
+      slug: 'nayaab',
       src: 'nayaab-viceland.mp4',
       title: 'Nayaab — Viceland Montage',
       credit: 'Edit · Motion · 1:06'
     },
     {
+      slug: 'jmancurly',
       src: 'jmancurly-backrooms.mp4',
       title: 'JmanCurly — Backrooms Intro',
       credit: 'Edit · Motion · Sound · 1:00'
     },
     {
+      slug: 'bayaan',
       src: 'bayaan-ad.mp4',
       title: 'Bayaan — Seedhe Maut Ad',
       credit: 'Edit · Motion · Sound · 0:35'
     },
     {
+      slug: 'instasupply',
       src: 'instasupply-ad.mp4',
       title: 'InstaSupply — Contractor Ad',
       credit: 'Edit · Typography · Motion · 0:31'
     },
     {
+      slug: 'joona',
       src: 'joona-launch.mp4',
       title: 'Joona Product Launch',
       credit: 'Edit · Motion · 1:00'
     },
     {
+      slug: 'motion',
       src: '0.mp4',
       title: 'Nayaab Motion Graphics',
       credit: 'Motion · Typography · 0:24'
     },
     {
+      slug: 'comeback',
       src: 'nayaab-comeback.mp4',
       title: 'Nayaab Comeback Film',
       credit: 'Edit · Motion · 1:00'
     },
     {
+      slug: 'aluva',
       src: 'aluva-ad.mp4',
       title: 'Aluva Explainer Film',
       credit: 'Edit · Captions · Motion · 2:02'
     },
     {
+      slug: 'chaayos',
       src: 'chayoos-personal-reel.mp4',
       title: 'Chaayos Personal Reel',
       credit: 'Direct · Edit · 0:15'
@@ -373,9 +382,28 @@
     });
   }
 
-  // Initialize first edit immediately
-  updateMeta(0);
+  // Resolve optional ?reel=<slug|1-based-index> deep-link
+  function resolveInitialReel() {
+    const param = new URLSearchParams(window.location.search).get('reel');
+    if (!param) return 0;
+    const normalized = param.trim().toLowerCase();
+    const bySlug = REELS.findIndex((r) => r.slug === normalized);
+    if (bySlug !== -1) return bySlug;
+    const num = Number.parseInt(normalized, 10);
+    if (!Number.isNaN(num) && num >= 1 && num <= REELS.length) return num - 1;
+    return 0;
+  }
+
+  // Initialize reel immediately (supports ?reel=aluva, ?reel=jmancurly, etc.)
+  const initialIndex = resolveInitialReel();
+  currentIndex = initialIndex;
+  updateMeta(initialIndex);
   updateMuteUI();
+  if (initialIndex !== 0) {
+    video.pause();
+    video.setAttribute('src', REELS[initialIndex].src);
+    video.load();
+  }
   playCurrent();
-  preloadNext(0);
+  preloadNext(initialIndex);
 })();
